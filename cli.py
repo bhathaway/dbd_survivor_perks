@@ -7,6 +7,10 @@ from dbd.engine import analyze
 from dbd.display import format_analysis
 
 
+def _all_tags(perk):
+    return perk.preconditions | perk.effects | perk.interactions | perk.coverage_tags
+
+
 def cmd_analyze(args, perk_db):
     names = args.perks
     if len(names) != 4:
@@ -37,16 +41,13 @@ def cmd_list(args, perk_db):
 
     if args.tag:
         tag = args.tag.lower()
-        perks = [
-            p for p in perks
-            if tag in p.condition_tags or tag in p.coverage_tags
-        ]
+        perks = [p for p in perks if tag in _all_tags(p)]
         if not perks:
             print(f"No perks found with tag '{args.tag}'")
             return
 
     for perk in perks:
-        tags = sorted(perk.condition_tags | perk.coverage_tags)
+        tags = sorted(_all_tags(perk))
         tag_str = ", ".join(tags) if tags else ""
         print(f"  {perk.name:<30} [{tag_str}]")
 
@@ -67,7 +68,7 @@ def main():
 
     p_list = sub.add_parser("list", help="List available perks")
     p_list.add_argument(
-        "--tag", help="Filter by tag (condition or coverage)"
+        "--tag", help="Filter by tag (precondition, effect, interaction, or coverage)"
     )
 
     args = parser.parse_args()

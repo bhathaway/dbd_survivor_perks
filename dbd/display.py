@@ -12,6 +12,13 @@ COVERAGE_LABELS = {
     4: "full",
 }
 
+KIND_LABELS = {
+    "precondition": "pre",
+    "effect": "eff",
+    "interaction": "obj",
+    "explicit": "rule",
+}
+
 
 def format_analysis(result: AnalysisResult) -> str:
     lines: list[str] = []
@@ -21,18 +28,11 @@ def format_analysis(result: AnalysisResult) -> str:
     lines.append(f"Build: {perk_names}")
     lines.append("")
 
-    # condition tags
-    if result.build_condition_tags:
-        lines.append(f"Tags: {', '.join(result.build_condition_tags)}")
+    # build tags
+    if result.build_tags:
+        lines.append(f"Tags: {', '.join(result.build_tags)}")
     else:
         lines.append("Tags: (none)")
-
-    # exhaustion summary
-    if result.exhaustion_perks:
-        count = len(result.exhaustion_perks)
-        names = ", ".join(result.exhaustion_perks)
-        note = "no conflict" if count == 1 else "CONFLICT"
-        lines.append(f"Exhaustion: {names} ({count} — {note})")
 
     lines.append("")
 
@@ -45,10 +45,11 @@ def format_analysis(result: AnalysisResult) -> str:
                 label = f"  {s.perks[0]} <-> {s.perks[1]}"
             else:
                 label = "  " + " + ".join(s.perks)
-            formatted.append((label, s.tag))
-        max_label_len = max(len(label) for label, _ in formatted)
-        for label, tag in formatted:
-            lines.append(f"{label:<{max_label_len}}  [{tag}]")
+            kind = KIND_LABELS.get(s.kind, s.kind)
+            formatted.append((label, s.tag, kind))
+        max_label_len = max(len(label) for label, _, _ in formatted)
+        for label, tag, kind in formatted:
+            lines.append(f"{label:<{max_label_len}}  [{tag}] ({kind})")
     else:
         lines.append("Synergies: none detected")
 

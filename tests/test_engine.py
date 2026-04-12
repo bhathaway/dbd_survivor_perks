@@ -9,51 +9,66 @@ from dbd.engine import analyze
 def _perk(name, **kwargs):
     """Shorthand for building test perks."""
     kwargs.setdefault("character", "Test")
-    for tag_field in ("condition_tags", "coverage_tags"):
-        if tag_field in kwargs:
-            kwargs[tag_field] = frozenset(kwargs[tag_field])
     return Perk(name=name, **kwargs)
 
 
-# ---- synergy detection ----
+# ---- synergy detection: preconditions ----
 
 
-def test_shared_condition_tag_produces_synergy():
-    a = _perk("A", condition_tags={"x"})
-    b = _perk("B", condition_tags={"x"})
-    c = _perk("C", condition_tags={"y"})
+def test_shared_precondition_produces_synergy():
+    a = _perk("A", preconditions={"injured"})
+    b = _perk("B", preconditions={"injured"})
+    c = _perk("C", preconditions={"healthy"})
     d = _perk("D")
     result = analyze([a, b, c, d])
-    assert len(result.synergies) == 1
-    assert result.synergies[0].tag == "x"
-    assert set(result.synergies[0].perks) == {"A", "B"}
+    pre_synergies = [s for s in result.synergies if s.kind == "precondition"]
+    assert len(pre_synergies) == 1
+    assert pre_synergies[0].tag == "injured"
+    assert set(pre_synergies[0].perks) == {"A", "B"}
 
 
-def test_three_perks_sharing_tag_form_single_group():
-    a = _perk("A", condition_tags={"x"})
-    b = _perk("B", condition_tags={"x"})
-    c = _perk("C", condition_tags={"x"})
+def test_three_perks_sharing_precondition_form_single_group():
+    a = _perk("A", preconditions={"injured"})
+    b = _perk("B", preconditions={"injured"})
+    c = _perk("C", preconditions={"injured"})
     d = _perk("D")
     result = analyze([a, b, c, d])
-    tag_groups = [s for s in result.synergies if s.tag == "x"]
-    assert len(tag_groups) == 1
-    assert set(tag_groups[0].perks) == {"A", "B", "C"}
+    pre_synergies = [
+        s for s in result.synergies
+        if s.kind == "precondition" and s.tag == "injured"
+    ]
+    assert len(pre_synergies) == 1
+    assert set(pre_synergies[0].perks) == {"A", "B", "C"}
 
 
-def test_no_synergy_when_no_shared_condition_tags():
-    perks = [_perk(n, condition_tags={n}) for n in ("A", "B", "C", "D")]
-    result = analyze(perks)
-    assert result.synergies == []
+# ---- synergy detection: effects ----
 
 
-def test_multiple_shared_tags_produce_separate_groups():
-    a = _perk("A", condition_tags={"x", "y"})
-    b = _perk("B", condition_tags={"x", "y"})
+def test_shared_effect_produces_synergy():
+    a = _perk("A", effects={"haste"})
+    b = _perk("B", effects={"haste"})
     c = _perk("C")
     d = _perk("D")
     result = analyze([a, b, c, d])
-    tags = {s.tag for s in result.synergies}
-    assert tags == {"x", "y"}
+    eff_synergies = [s for s in result.synergies if s.kind == "effect"]
+    assert any(s.tag == "haste" for s in eff_synergies)
+
+
+# ---- synergy detection: interactions ----
+
+
+def test_shared_interaction_produces_synergy():
+    a = _perk("A", interactions={"locker"})
+    b = _perk("B", interactions={"locker"})
+    c = _perk("C", interactions={"chest"})
+    d = _perk("D")
+    result = analyze([a, b, c, d])
+    int_synergies = [s for s in result.synergies if s.kind == "interaction"]
+    assert len(int_synergies) == 1
+    assert int_synergies[0].tag == "locker"
+
+
+# ---- synergy detection: explicit rules ----
 
 
 def test_explicit_synergy_rule_fires():
@@ -62,7 +77,24 @@ def test_explicit_synergy_rule_fires():
     c = _perk("C")
     d = _perk("D")
     result = analyze([ds, ub, c, d])
-    assert any(s.tag == "killer-dilemma" for s in result.synergies)
+    assert any(
+        s.tag == "killer-dilemma" and s.kind == "explicit"
+        for s in result.synergies
+    )
+
+
+# ---- no synergy ----
+
+
+def test_no_synergy_when_nothing_shared():
+    perks = [
+        _perk("A", preconditions={"a"}, effects={"w"}, interactions={"x"}),
+        _perk("B", preconditions={"b"}, effects={"x"}, interactions={"y"}),
+        _perk("C", preconditions={"c"}, effects={"y"}, interactions={"z"}),
+        _perk("D"),
+    ]
+    result = analyze(perks)
+    assert result.synergies == []
 
 
 # ---- coverage ----
@@ -80,13 +112,13 @@ def test_coverage_counts_perks_per_category():
     assert result.coverage["information"] == 0
 
 
-# ---- conflicts ----
+# ---- conflicts: exhaustion ----
 
 
 def test_multiple_exhaustion_perks_flagged():
     perks = [
-        _perk("A", exhaustion=True),
-        _perk("B", exhaustion=True),
+        _perk("A", preconditions={"not-exhausted"}, effects={"exhausted"}),
+        _perk("B", preconditions={"not-exhausted"}, effects={"exhausted"}),
         _perk("C"),
         _perk("D"),
     ]
@@ -95,20 +127,50 @@ def test_multiple_exhaustion_perks_flagged():
 
 
 def test_single_exhaustion_perk_no_conflict():
-    perks = [_perk("A", exhaustion=True), _perk("B"), _perk("C"), _perk("D")]
-    result = analyze(perks)
-    assert not any("exhaustion" in c.description.lower() for c in result.conflicts)
-
-
-def test_broken_plus_healing_flagged():
     perks = [
-        _perk("A", causes_broken=True),
-        _perk("B", coverage_tags={"healing"}),
+        _perk("A", preconditions={"not-exhausted"}, effects={"exhausted"}),
+        _perk("B"),
         _perk("C"),
         _perk("D"),
     ]
     result = analyze(perks)
-    assert any("broken" in c.description.lower() for c in result.conflicts)
+    assert not any("exhaustion" in c.description.lower() for c in result.conflicts)
+
+
+# ---- conflicts: effect blocks precondition ----
+
+
+def test_effect_blocks_precondition():
+    perks = [
+        _perk("Breaker", effects={"broken"}),
+        _perk("Healer", preconditions={"not-broken"}),
+        _perk("C"),
+        _perk("D"),
+    ]
+    result = analyze(perks)
+    assert any(
+        "Breaker" in c.description and "Healer" in c.description
+        for c in result.conflicts
+    )
+
+
+def test_compound_effect_blocks_precondition():
+    """Elusive expands to include grunt-suppress; a perk requiring
+    not-grunt-suppress should conflict."""
+    perks = [
+        _perk("Stealthy", effects={"elusive"}),
+        _perk("Loud", preconditions={"not-grunt-suppress"}),
+        _perk("C"),
+        _perk("D"),
+    ]
+    result = analyze(perks)
+    assert any(
+        "Stealthy" in c.description and "Loud" in c.description
+        for c in result.conflicts
+    )
+
+
+# ---- conflicts: redundancy ----
 
 
 def test_redundancy_rule_fires():
@@ -122,21 +184,24 @@ def test_redundancy_rule_fires():
     assert any("redundancy" in c.description.lower() for c in result.conflicts)
 
 
+# ---- clean build ----
+
+
 def test_no_conflicts_in_clean_build():
     perks = [_perk(n) for n in ("A", "B", "C", "D")]
     result = analyze(perks)
     assert result.conflicts == []
 
 
-# ---- build condition tags ----
+# ---- build tags ----
 
 
-def test_build_condition_tags_ordered_by_frequency():
-    a = _perk("A", condition_tags={"x", "y"})
-    b = _perk("B", condition_tags={"x"})
-    c = _perk("C", condition_tags={"y", "z"})
-    d = _perk("D", condition_tags={"z"})
+def test_build_tags_include_all_tag_types():
+    a = _perk("A", preconditions={"injured"}, effects={"haste"}, interactions={"locker"})
+    b = _perk("B")
+    c = _perk("C")
+    d = _perk("D")
     result = analyze([a, b, c, d])
-    # x appears 2 times, y appears 2 times, z appears 2 times — all equal
-    # just verify they're all present
-    assert set(result.build_condition_tags) == {"x", "y", "z"}
+    assert "injured" in result.build_tags
+    assert "haste" in result.build_tags
+    assert "locker" in result.build_tags

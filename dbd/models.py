@@ -5,10 +5,12 @@ from dataclasses import dataclass, field
 class Perk:
     name: str
     character: str
-    exhaustion: bool = False
-    causes_broken: bool = False
-    condition_tags: frozenset[str] = field(default_factory=frozenset)
-    coverage_tags: frozenset[str] = field(default_factory=frozenset)
+    description: str = ""
+    activation: str = "passive"  # "passive" or "active"
+    preconditions: set[str] = field(default_factory=set)
+    effects: set[str] = field(default_factory=set)
+    interactions: set[str] = field(default_factory=set)
+    coverage_tags: set[str] = field(default_factory=set)
 
 
 def load_perks() -> dict[str, Perk]:
