@@ -10,7 +10,11 @@ PERKS: list[Perk] = [
             "Elusive for Xs. When the trial starts, you are less likely "
             "to be the Obsession."
         ),
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"healing-survivor"},
+        effects={"elusive", "reduced-obsession-chance"},
+        interactions={"survivor"},
+        coverage_tags={"healing", "stealth"},
     ),
     Perk(
         name="Ace in the Hole",
@@ -23,8 +27,9 @@ PERKS: list[Perk] = [
             "Uncommon rarity (or lower). When escaping, keep any "
             "add-ons your item has."
         ),
+        activation="triggered",
         effects={"item-addon"},
-        interactions={"chest"},
+        interactions={"chest", "item"},
     ),
     Perk(
         name="Adrenaline",
@@ -39,6 +44,7 @@ PERKS: list[Perk] = [
             "Haste increases Survivor movement speed. Exhausted "
             "prevents Survivors from activating exhausting perks."
         ),
+        activation="triggered",
         preconditions={"exit-gates-powered"},
         effects={"exhausted", "haste", "heal-one-state"},
         coverage_tags={"chase", "endgame", "healing"},
@@ -55,7 +61,10 @@ PERKS: list[Perk] = [
             "effects of Aftercare are reset when you are hooked by The "
             "Killer."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"aura-reveal-survivor"},
+        interactions={"hook", "survivor"},
+        coverage_tags={"information"},
     ),
     Perk(
         name="Alert",
@@ -65,6 +74,7 @@ PERKS: list[Perk] = [
             "performs a break action, the Killer is revealed to you for "
             "3/4/5 seconds."
         ),
+        activation="triggered",
         effects={"aura-reveal-killer"},
         coverage_tags={"information"},
     ),
@@ -78,7 +88,10 @@ PERKS: list[Perk] = [
             "seconds while standing beside a dropped pallet to reset it "
             "to its upright position."
         ),
-        # TODO: add tags
+        activation="active",
+        effects={"aura-reveal-pallet"},
+        interactions={"pallet"},
+        coverage_tags={"chase", "information"},
     ),
     Perk(
         name="Apocalyptic Ingenuity",
@@ -88,7 +101,9 @@ PERKS: list[Perk] = [
             "Broken Pallet, use X for Xs to create a Fragile Pallet. "
             "Within Xm, you see the Auras of Broken Pallets."
         ),
-        # TODO: add tags
+        activation="active",
+        interactions={"chest", "pallet"},
+        coverage_tags={"chase"},
     ),
     Perk(
         name="Appraisal",
@@ -99,7 +114,7 @@ PERKS: list[Perk] = [
             "rummage Chests X% faster."
         ),
         activation="active",
-        interactions={"chest"},
+        interactions={"chest", "item"},
     ),
     Perk(
         name="Autodidact",
@@ -113,7 +128,11 @@ PERKS: list[Perk] = [
             "performed while using Autodidact . Autodidact is not "
             "active when using a Med-kit to heal."
         ),
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"healing-survivor"},
+        effects={"heal-speed"},
+        interactions={"survivor"},
+        coverage_tags={"healing"},
     ),
     Perk(
         name="Babysitter",
@@ -126,7 +145,10 @@ PERKS: list[Perk] = [
             "20/25/30 seconds. You see the Killer's aura for 8 seconds. "
             "Haste increases Survivor movement speed."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"aura-reveal-killer", "blood-suppress", "haste", "scratch-mark-suppress"},
+        interactions={"hook", "survivor"},
+        coverage_tags={"altruism", "anti-tunnel"},
     ),
     Perk(
         name="Background Player",
@@ -136,7 +158,10 @@ PERKS: list[Perk] = [
             "next Xs, when you start running: Gain X% Haste for Xs. "
             "Gain Exhausted for Xs."
         ),
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"not-exhausted"},
+        effects={"exhausted", "haste"},
+        coverage_tags={"altruism", "chase"},
     ),
     Perk(
         name="Bada Bada Boom",
@@ -147,7 +172,10 @@ PERKS: list[Perk] = [
             "Aura for that time. When the Killer vaults that Window, "
             "the trap explodes and they gain X% Hindered for Xs."
         ),
-        # TODO: add tags
+        activation="active",
+        effects={"killer-hindered"},
+        interactions={"generator", "window"},
+        coverage_tags={"chase"},
     ),
     Perk(
         name="Balanced Landing",
@@ -162,6 +190,7 @@ PERKS: list[Perk] = [
             "Haste increases Survivor movement speed. Exhausted "
             "prevents Survivors from activating exhausting perks."
         ),
+        activation="triggered",
         preconditions={"not-exhausted"},
         effects={"exhausted", "haste"},
         coverage_tags={"chase"},
@@ -178,7 +207,10 @@ PERKS: list[Perk] = [
             "| Basic Skill Checks give +X% progress. If you complete "
             "the performance, this effect ends after Xs. Cooldown: Xs."
         ),
-        # TODO: add tags
+        activation="active",
+        effects={"skill-check-bonus"},
+        interactions={"survivor"},
+        coverage_tags={"altruism"},
     ),
     Perk(
         name="Better Than New",
@@ -188,7 +220,11 @@ PERKS: list[Perk] = [
             "take damage: They bless and cleanse X% faster. They heal "
             "X% faster. They unlock Chests X% faster."
         ),
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"healing-survivor"},
+        effects={"action-speed", "heal-speed"},
+        interactions={"survivor"},
+        coverage_tags={"altruism", "healing"},
     ),
     Perk(
         name="Better Together",
@@ -201,7 +237,9 @@ PERKS: list[Perk] = [
             "repairing a generator, you see the aura of all other "
             "Survivors for 20/25/30 seconds."
         ),
-        # TODO: add tags
+        effects={"aura-reveal-generator", "aura-reveal-survivor"},
+        interactions={"generator", "survivor"},
+        coverage_tags={"information", "repair"},
     ),
     Perk(
         name="Bite the Bullet",
@@ -211,7 +249,10 @@ PERKS: list[Perk] = [
             "or Grunts of Pain. Whenever you miss a basic Skill Check: "
             "You lose only X% progress. The Killer is not alerted."
         ),
-        # TODO: add tags
+        preconditions={"healing-survivor"},
+        effects={"grunt-suppress", "noise-suppress"},
+        interactions={"survivor"},
+        coverage_tags={"healing", "stealth"},
     ),
     Perk(
         name="Blast Mine",
@@ -224,7 +265,10 @@ PERKS: list[Perk] = [
             "for Xs. Everyone nearby looking at the detonation is "
             "blinded."
         ),
-        # TODO: add tags
+        activation="active",
+        effects={"killer-blind", "killer-stun"},
+        interactions={"generator"},
+        coverage_tags={"chase"},
     ),
     Perk(
         name="Blood Pact",
@@ -242,7 +286,11 @@ PERKS: list[Perk] = [
             "be obsessed with one Survivor at a time. Haste increases "
             "Survivor movement speed."
         ),
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"injured"},
+        effects={"aura-reveal-survivor", "haste"},
+        interactions={"survivor"},
+        coverage_tags={"chase", "information"},
     ),
     Perk(
         name="Blood Rush",
@@ -253,7 +301,10 @@ PERKS: list[Perk] = [
             "Exhausted instantly. This is disabled by conspicuous "
             "actions."
         ),
-        # TODO: add tags
+        activation="active",
+        preconditions={"exhausted", "not-all-gens-complete", "not-conspicuous", "recently-unhooked"},
+        effects={"exhaustion-recovery"},
+        coverage_tags={"chase"},
     ),
     Perk(
         name="Boil Over",
@@ -265,7 +316,11 @@ PERKS: list[Perk] = [
             "auras within 16 meters. You gain 33% of current wiggling "
             "progress when the Killer drops from great heights."
         ),
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"being-carried"},
+        effects={"wiggle-progress"},
+        interactions={"hook"},
+        coverage_tags={"anti-slug"},
     ),
     Perk(
         name="Bond",
@@ -302,7 +357,10 @@ PERKS: list[Perk] = [
             "within the Boon's range gain X% Haste. When leaving the "
             "range, this ends after Xs."
         ),
-        # TODO: add tags
+        activation="active",
+        effects={"haste"},
+        interactions={"totem"},
+        coverage_tags={"chase"},
     ),
     Perk(
         name="Boon: Exponential",
@@ -313,7 +371,10 @@ PERKS: list[Perk] = [
             "Survivors within the Boon's range: Recover X% faster. Can "
             "fully recover."
         ),
-        # TODO: add tags
+        activation="active",
+        effects={"recovery-speed", "self-recovery"},
+        interactions={"totem"},
+        coverage_tags={"anti-slug"},
     ),
     Perk(
         name="Boon: Illumination",
@@ -325,7 +386,10 @@ PERKS: list[Perk] = [
             "Auras of Generators. While you have a Boon Totem, you "
             "bless and cleanse X% faster."
         ),
-        # TODO: add tags
+        activation="active",
+        effects={"aura-reveal-chest", "aura-reveal-generator", "cleanse-speed"},
+        interactions={"totem"},
+        coverage_tags={"information"},
     ),
     Perk(
         name="Boon: Shadow Step",
@@ -337,7 +401,10 @@ PERKS: list[Perk] = [
             "Auras cannot be seen by the Killer. When leaving the "
             "range, this ends after Xs."
         ),
-        # TODO: add tags
+        activation="active",
+        effects={"aura-block", "scratch-mark-suppress"},
+        interactions={"totem"},
+        coverage_tags={"stealth"},
     ),
     Perk(
         name="Borrowed Time",
@@ -352,7 +419,7 @@ PERKS: list[Perk] = [
             "it is mended before the timer runs out. Haste increases "
             "Survivor movement speed."
         ),
-        activation="active",
+        activation="triggered",
         effects={"endurance", "haste"},
         interactions={"hook", "survivor"},
         coverage_tags={"altruism", "anti-tunnel"},
@@ -377,7 +444,11 @@ PERKS: list[Perk] = [
             "4/5/6 seconds. A hook broken by this perk takes 180 "
             "seconds to respawn."
         ),
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"recently-unhooked"},
+        effects={"aura-reveal-killer"},
+        interactions={"hook"},
+        coverage_tags={"anti-tunnel", "information"},
     ),
     Perk(
         name="Breakout",
@@ -389,7 +460,11 @@ PERKS: list[Perk] = [
             "status effect. The carried Survivor’s wiggle speed is "
             "increased by 25%. Haste increases Survivor movement speed."
         ),
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"survivor-being-carried"},
+        effects={"haste", "wiggle-progress"},
+        interactions={"survivor"},
+        coverage_tags={"altruism", "anti-slug"},
     ),
     Perk(
         name="Buckle Up",
@@ -402,7 +477,11 @@ PERKS: list[Perk] = [
             "Haste for 3/4/5 seconds and leaves no scratch marks during "
             "this time. Haste increases Survivor movement speed."
         ),
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"healing-survivor"},
+        effects={"aura-reveal-killer", "haste", "scratch-mark-suppress"},
+        interactions={"survivor"},
+        coverage_tags={"altruism", "anti-slug"},
     ),
     Perk(
         name="Built to Last",
@@ -414,7 +493,9 @@ PERKS: list[Perk] = [
             "Each use of Built to Last reduces the amounts of charges "
             "refilled by 33%."
         ),
-        # TODO: add tags
+        activation="active",
+        effects={"item-recharge"},
+        interactions={"item", "locker"},
     ),
     Perk(
         name="Calm Spirit",
@@ -426,7 +507,9 @@ PERKS: list[Perk] = [
             "you to open chests and cleanse/bless Totems silently, but "
             "at 40/35/30% reduced speed."
         ),
-        # TODO: add tags
+        effects={"noise-suppress", "scream-suppress"},
+        interactions={"chest", "totem"},
+        coverage_tags={"stealth"},
     ),
     Perk(
         name="Camaraderie",
@@ -438,7 +521,10 @@ PERKS: list[Perk] = [
             "is within 16 meters of you while Camaraderie is activated, "
             "the hook timer is paused for 26/30/34 seconds."
         ),
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"on-hook"},
+        interactions={"hook", "survivor"},
+        coverage_tags={"anti-tunnel"},
     ),
     Perk(
         name="Champion of Light",
@@ -448,7 +534,10 @@ PERKS: list[Perk] = [
             "Whenever you blind the Killer, they gain X% Hindered for "
             "Xs. Cooldown: Xs."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"haste", "killer-hindered"},
+        interactions={"item"},
+        coverage_tags={"chase"},
     ),
     Perk(
         name="Change of Plan",
@@ -460,7 +549,8 @@ PERKS: list[Perk] = [
             "Med-Kit of the same rarity with X% Charges and random "
             "add-ons of the same rarity."
         ),
-        # TODO: add tags
+        activation="active",
+        interactions={"item", "locker"},
     ),
     Perk(
         name="Chemical Trap",
@@ -472,7 +562,10 @@ PERKS: list[Perk] = [
             "Pallet, the trap explodes and they gain X% Hindered for "
             "Xs."
         ),
-        # TODO: add tags
+        activation="active",
+        effects={"killer-hindered"},
+        interactions={"generator", "pallet"},
+        coverage_tags={"chase"},
     ),
     Perk(
         name="Clairvoyance",
@@ -484,7 +577,10 @@ PERKS: list[Perk] = [
             "the Auras of Generators. See the Aura of the Hatch. See "
             "the Auras of Hooks."
         ),
-        # TODO: add tags
+        activation="active",
+        effects={"aura-reveal-chest", "aura-reveal-exit-gate", "aura-reveal-generator", "aura-reveal-hook"},
+        interactions={"totem"},
+        coverage_tags={"information"},
     ),
     Perk(
         name="Clean Break",
@@ -494,7 +590,11 @@ PERKS: list[Perk] = [
             "healed by another Survivor, use X to gain Broken. After "
             "Xs, if you are not downed, you are instantly healed."
         ),
-        # TODO: add tags
+        activation="active",
+        preconditions={"healing-survivor"},
+        effects={"broken", "heal-one-state"},
+        interactions={"survivor"},
+        coverage_tags={"healing"},
     ),
     Perk(
         name="Come and Get Me!",
@@ -505,7 +605,10 @@ PERKS: list[Perk] = [
             "Leave no Pools of Blood for Xs. Leave no Scratch Marks for "
             "Xs. You scream, then the Killer sees your Aura for Xs."
         ),
-        # TODO: add tags
+        activation="active",
+        effects={"blood-suppress", "scratch-mark-suppress"},
+        interactions={"hook", "survivor"},
+        coverage_tags={"altruism", "stealth"},
     ),
     Perk(
         name="Conviction",
@@ -515,7 +618,11 @@ PERKS: list[Perk] = [
             "with at least X% recovery, use X to recover instantly. You "
             "gain Broken, then, after Xs, you are downed instantly."
         ),
-        # TODO: add tags
+        activation="active",
+        preconditions={"healing-survivor", "in-dying-state"},
+        effects={"broken", "self-recovery"},
+        interactions={"survivor"},
+        coverage_tags={"anti-slug"},
     ),
     Perk(
         name="Corrective Action",
@@ -527,7 +634,9 @@ PERKS: list[Perk] = [
             "spend X Token: The missed Skill Check becomes a good Skill "
             "Check. You see that Survivor's Aura for Xs."
         ),
-        # TODO: add tags
+        effects={"skill-check-bonus"},
+        interactions={"generator", "survivor"},
+        coverage_tags={"repair"},
     ),
     Perk(
         name="Counterforce",
@@ -538,7 +647,10 @@ PERKS: list[Perk] = [
             "the farthest Totem for Xs. For each Token, you cleanse "
             "Totems X% faster."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"aura-reveal-totem", "cleanse-speed"},
+        interactions={"totem"},
+        coverage_tags={"information"},
     ),
     Perk(
         name="Cut Loose",
@@ -549,7 +661,11 @@ PERKS: list[Perk] = [
             "silent. During that time, whenever you medium or "
             "fast-vault, the timer is reset. Cooldown: Xs."
         ),
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"in-chase"},
+        effects={"noise-suppress"},
+        interactions={"window"},
+        coverage_tags={"chase", "stealth"},
     ),
     Perk(
         name="Dance With Me",
@@ -573,7 +689,10 @@ PERKS: list[Perk] = [
             "around you reveals their aura for 5/7/10 seconds. Once the "
             "aura's duration expires, Dark Sense deactivates."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"aura-reveal-killer"},
+        interactions={"generator"},
+        coverage_tags={"information"},
     ),
     Perk(
         name="Dead Hard",
@@ -591,6 +710,7 @@ PERKS: list[Perk] = [
             "the timer runs out. Exhausted prevents survivors from "
             "activating exhausting perks."
         ),
+        activation="triggered",
         preconditions={"injured", "not-exhausted"},
         effects={"endurance", "exhausted"},
         coverage_tags={"chase"},
@@ -603,7 +723,9 @@ PERKS: list[Perk] = [
             "appear. Appear in random places. Whenever you miss a basic "
             "Skill Check, you lose X% less progress."
         ),
-        # TODO: add tags
+        preconditions={"injured"},
+        effects={"skill-check-bonus"},
+        coverage_tags={"repair"},
     ),
     Perk(
         name="Deception",
@@ -613,7 +735,10 @@ PERKS: list[Perk] = [
             "enter the Locker. The Killer is alerted. You leave no "
             "Scratch Marks for Xs. Cooldown: Xs."
         ),
-        # TODO: add tags
+        activation="active",
+        effects={"scratch-mark-suppress"},
+        interactions={"locker"},
+        coverage_tags={"chase", "stealth"},
     ),
     Perk(
         name="Decisive Strike",
@@ -631,7 +756,8 @@ PERKS: list[Perk] = [
             "deactivate Decisive Strike . The Killer can only be "
             "obsessed with one Survivor at a time."
         ),
-        preconditions={"picked-up", "recently-unhooked"},
+        activation="triggered",
+        preconditions={"not-conspicuous", "picked-up", "recently-unhooked"},
         effects={"killer-stun"},
         coverage_tags={"anti-tunnel"},
     ),
@@ -658,7 +784,10 @@ PERKS: list[Perk] = [
             "effect for 100/80/60 seconds. Broken prevents Survivors "
             "from being healed."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"broken", "self-recovery"},
+        interactions={"hook"},
+        coverage_tags={"anti-tunnel"},
     ),
     Perk(
         name="Desperate Measures",
@@ -668,7 +797,9 @@ PERKS: list[Perk] = [
             "each injured, hooked, or dying Survivor, increase the "
             "speed of your healing and unhook actions by 16/18/20%."
         ),
-        # TODO: add tags
+        effects={"heal-speed"},
+        interactions={"survivor"},
+        coverage_tags={"healing"},
     ),
     Perk(
         name="Detective's Hunch",
@@ -678,7 +809,10 @@ PERKS: list[Perk] = [
             "Chests and Totems within 32/48/64 meters are revealed to "
             "you for 20 seconds."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"aura-reveal-chest", "aura-reveal-generator", "aura-reveal-totem"},
+        interactions={"chest", "generator", "totem"},
+        coverage_tags={"information"},
     ),
     Perk(
         name="Distortion",
@@ -708,7 +842,10 @@ PERKS: list[Perk] = [
             "activated. The distraction consists of: A loud noise "
             "notification Scratch marks"
         ),
-        # TODO: add tags
+        activation="active",
+        preconditions={"in-terror-radius"},
+        effects={"noise-suppress"},
+        coverage_tags={"stealth"},
     ),
     Perk(
         name="Do No Harm",
@@ -718,7 +855,11 @@ PERKS: list[Perk] = [
             "have, you heal X% faster. Whenever you hit a great basic "
             "Skill Check, you gain X% more progress."
         ),
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"healing-survivor"},
+        effects={"heal-speed", "skill-check-bonus"},
+        interactions={"survivor"},
+        coverage_tags={"healing"},
     ),
     Perk(
         name="Dramaturgy",
@@ -731,7 +872,10 @@ PERKS: list[Perk] = [
             "scream, but nothing happens. The same effect cannot happen "
             "twice in a row."
         ),
-        # TODO: add tags
+        activation="active",
+        preconditions={"not-exhausted"},
+        effects={"exhausted", "haste"},
+        coverage_tags={"chase"},
     ),
     Perk(
         name="Duty of Care",
@@ -740,7 +884,10 @@ PERKS: list[Perk] = [
             "While healthy, whenever you take a protection hit, other "
             "Survivors within Xm gain X% Haste for Xs."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"haste"},
+        interactions={"survivor"},
+        coverage_tags={"altruism"},
     ),
     Perk(
         name="Empathic Connection",
@@ -749,7 +896,9 @@ PERKS: list[Perk] = [
             "You heal other Survivors X% faster. Injured Survivors see "
             "your Aura."
         ),
-        # TODO: add tags
+        effects={"aura-reveal-survivor", "heal-speed"},
+        interactions={"survivor"},
+        coverage_tags={"healing", "information"},
     ),
     Perk(
         name="Empathy",
@@ -769,7 +918,9 @@ PERKS: list[Perk] = [
             "radius up to Xm. You gain Elusive. You gain Oblivious. "
             "When you stop crouching, or after Xs, cooldown: Xs."
         ),
-        # TODO: add tags
+        activation="active",
+        effects={"aura-reveal-killer", "aura-reveal-survivor", "elusive"},
+        coverage_tags={"information", "stealth"},
     ),
     Perk(
         name="Exultation",
@@ -779,7 +930,10 @@ PERKS: list[Perk] = [
             "upgraded to the next tier, if possible. If the item was "
             "upgraded, it recharges X% Charges. Cooldown: Xs."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"item-recharge"},
+        interactions={"item", "pallet"},
+        coverage_tags={"chase"},
     ),
     Perk(
         name="Eyes of Belmont",
@@ -789,7 +943,10 @@ PERKS: list[Perk] = [
             "Aura for Xs. Whenever you see the Killer's Aura for a "
             "duration, it is Xs longer."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"aura-reveal-killer"},
+        interactions={"generator"},
+        coverage_tags={"information"},
     ),
     Perk(
         name="Fast Track",
@@ -800,7 +957,10 @@ PERKS: list[Perk] = [
             "Skill Check, spend all Tokens. For each Token spent, the "
             "Generator gains X% permanent progress."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"repair-speed"},
+        interactions={"generator", "hook"},
+        coverage_tags={"repair"},
     ),
     Perk(
         name="Finesse",
@@ -809,7 +969,9 @@ PERKS: list[Perk] = [
             "While healthy, you fast-vault X% faster. Whenever you "
             "fast-vault, cooldown: Xs."
         ),
-        # TODO: add tags
+        effects={"vault-speed"},
+        interactions={"window"},
+        coverage_tags={"chase"},
     ),
     Perk(
         name="Five Moves Ahead",
@@ -820,7 +982,10 @@ PERKS: list[Perk] = [
             "Windows. After you drop a Pallet, you start moving X% "
             "earlier. Whenever you drop a Pallet, cooldown: Xs."
         ),
-        # TODO: add tags
+        preconditions={"in-chase"},
+        effects={"aura-reveal-pallet", "aura-reveal-window"},
+        interactions={"pallet", "window"},
+        coverage_tags={"chase", "information"},
     ),
     Perk(
         name="Fixated",
@@ -832,7 +997,8 @@ PERKS: list[Perk] = [
             "have 10/15/20% Haste . Haste increases Survivor movement "
             "speed."
         ),
-        # TODO: add tags
+        effects={"haste"},
+        coverage_tags={"stealth"},
     ),
     Perk(
         name="Flashbang",
@@ -843,7 +1009,10 @@ PERKS: list[Perk] = [
             "Flashbang: Everyone nearby looking at the detonation is "
             "blinded. The Killer is alerted."
         ),
-        # TODO: add tags
+        activation="active",
+        effects={"killer-blind"},
+        interactions={"generator", "locker"},
+        coverage_tags={"chase"},
     ),
     Perk(
         name="Flip-Flop",
@@ -867,7 +1036,10 @@ PERKS: list[Perk] = [
             "For each Token: You bless and cleanse X% faster. You heal "
             "X% faster. You unhook Survivors X% faster."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"action-speed"},
+        interactions={"generator"},
+        coverage_tags={"healing", "repair"},
     ),
     Perk(
         name="Fogwise",
@@ -876,7 +1048,10 @@ PERKS: list[Perk] = [
             "While repairing, whenever you hit a great basic Skill "
             "Check, you see the Killer's Aura for Xs."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"aura-reveal-killer"},
+        interactions={"generator"},
+        coverage_tags={"information"},
     ),
     Perk(
         name="For the People",
@@ -893,7 +1068,10 @@ PERKS: list[Perk] = [
             "The Killer can only be obsessed with one Survivor at a "
             "time. Broken prevents Survivors from being healed."
         ),
-        # TODO: add tags
+        activation="active",
+        effects={"broken", "heal-one-state", "increased-obsession-chance"},
+        interactions={"survivor"},
+        coverage_tags={"altruism", "healing"},
     ),
     Perk(
         name="Friendly Competition",
@@ -903,7 +1081,10 @@ PERKS: list[Perk] = [
             "other Survivor, Survivors who finished repairing it repair "
             "X% faster for Xs."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"repair-speed"},
+        interactions={"generator", "survivor"},
+        coverage_tags={"repair"},
     ),
     Perk(
         name="Ghost Notes",
@@ -912,7 +1093,9 @@ PERKS: list[Perk] = [
             "While you have Exhausted, your Scratch Marks disappear X% "
             "faster. You lose Exhausted X% faster."
         ),
-        # TODO: add tags
+        preconditions={"exhausted"},
+        effects={"exhaustion-recovery", "scratch-mark-suppress"},
+        coverage_tags={"chase", "stealth"},
     ),
     Perk(
         name="Hardened",
@@ -922,7 +1105,9 @@ PERKS: list[Perk] = [
             "Chest, whenever you would scream, you see the Killer's "
             "Aura for Xs instead."
         ),
-        # TODO: add tags
+        effects={"aura-reveal-killer", "scream-suppress"},
+        interactions={"chest", "totem"},
+        coverage_tags={"information", "stealth"},
     ),
     Perk(
         name="Head On",
@@ -954,6 +1139,7 @@ PERKS: list[Perk] = [
             "you gain a 3/4/5% Haste status effect. Haste increases "
             "Survivor movement speed."
         ),
+        activation="triggered",
         preconditions={"exit-gates-powered"},
         effects={"haste"},
         coverage_tags={"chase", "endgame"},
@@ -981,7 +1167,10 @@ PERKS: list[Perk] = [
             "Killer's Aura for Xs. You see other Survivors' Scratch "
             "Marks."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"aura-reveal-killer"},
+        interactions={"survivor"},
+        coverage_tags={"information"},
     ),
     Perk(
         name="Inner Strength",
@@ -1014,7 +1203,9 @@ PERKS: list[Perk] = [
             "for Xs. You become injured. You gain Broken. Each "
             "Invocation can only be completed once per trial."
         ),
-        # TODO: add tags
+        activation="active",
+        effects={"aura-reveal-killer", "broken", "injured"},
+        coverage_tags={"information"},
     ),
     Perk(
         name="Invocation: Weaving Spiders",
@@ -1027,7 +1218,10 @@ PERKS: list[Perk] = [
             "You gain Broken. Each Invocation can only be completed "
             "once per trial."
         ),
-        # TODO: add tags
+        activation="active",
+        effects={"broken", "injured", "repair-speed"},
+        interactions={"generator"},
+        coverage_tags={"repair"},
     ),
     Perk(
         name="Iron Will",
@@ -1068,7 +1262,11 @@ PERKS: list[Perk] = [
             "when you fast-vault, once per trial, stun the Killer for "
             "Xs if they are within Xm."
         ),
-        # TODO: add tags
+        activation="active",
+        preconditions={"in-terror-radius"},
+        effects={"killer-stun"},
+        interactions={"window"},
+        coverage_tags={"chase"},
     ),
     Perk(
         name="Leader",
@@ -1082,7 +1280,9 @@ PERKS: list[Perk] = [
             "one Leader effect at a time. Once out of range, this "
             "effect persists for 20 seconds."
         ),
-        # TODO: add tags
+        effects={"action-speed"},
+        interactions={"survivor"},
+        coverage_tags={"altruism"},
     ),
     Perk(
         name="Left Behind",
@@ -1092,7 +1292,8 @@ PERKS: list[Perk] = [
             "are the last Survivor remaining in the trial, you can see "
             "the aura of the Hatch within a 24/28/32 meter range."
         ),
-        # TODO: add tags
+        effects={"aura-reveal-hatch"},
+        coverage_tags={"endgame", "information"},
     ),
     Perk(
         name="Light-Footed",
@@ -1101,7 +1302,8 @@ PERKS: list[Perk] = [
             "While healthy and running, your footsteps are silent to "
             "the Killer. Whenever you do a fast-action, cooldown: Xs."
         ),
-        # TODO: add tags
+        effects={"noise-suppress"},
+        coverage_tags={"stealth"},
     ),
     Perk(
         name="Lightweight",
@@ -1124,6 +1326,7 @@ PERKS: list[Perk] = [
             "increases Survivor movement speed. Exhausted prevents "
             "Survivors from activating exhausting perks."
         ),
+        activation="triggered",
         preconditions={"not-exhausted"},
         effects={"exhausted", "haste"},
         interactions={"window"},
@@ -1137,7 +1340,9 @@ PERKS: list[Perk] = [
             "make no Grunts of Pain. You leave no Pools of Blood. You "
             "leave no Scratch Marks."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"blood-suppress", "grunt-suppress", "scratch-mark-suppress"},
+        coverage_tags={"stealth"},
     ),
     Perk(
         name="Lucky Break",
@@ -1152,7 +1357,10 @@ PERKS: list[Perk] = [
             "second. Lucky Break 's duration cannot increase beyond its "
             "starting value."
         ),
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"injured"},
+        effects={"blood-suppress", "scratch-mark-suppress"},
+        coverage_tags={"chase", "stealth"},
     ),
     Perk(
         name="Lucky Star",
@@ -1164,7 +1372,10 @@ PERKS: list[Perk] = [
             "Survivors. You make no Grunts of Pain. You leave no Pools "
             "of Blood. Cooldown: Xs."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"aura-reveal-generator", "aura-reveal-survivor", "blood-suppress", "grunt-suppress"},
+        interactions={"locker"},
+        coverage_tags={"information", "stealth"},
     ),
     Perk(
         name="Made for This",
@@ -1193,7 +1404,10 @@ PERKS: list[Perk] = [
             "chances to be the Killer’s Obsession. The Killer can only "
             "be obsessed with one Survivor at a time."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"endurance", "increased-obsession-chance"},
+        interactions={"survivor"},
+        coverage_tags={"altruism", "chase"},
     ),
     Perk(
         name="Mirrored Illusion",
@@ -1203,7 +1417,9 @@ PERKS: list[Perk] = [
             "Exit Gate Switch, Generator, or Totem, use X to create a "
             "static illusion for Xs."
         ),
-        # TODO: add tags
+        activation="active",
+        interactions={"chest", "exit-gate", "generator", "totem"},
+        coverage_tags={"chase"},
     ),
     Perk(
         name="Moment of Glory",
@@ -1213,7 +1429,10 @@ PERKS: list[Perk] = [
             "when you become injured, gain Broken. If you do not take "
             "damage, after Xs, you are instantly healed."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"broken", "heal-one-state"},
+        interactions={"chest"},
+        coverage_tags={"healing"},
     ),
     Perk(
         name="No Mither",
@@ -1242,7 +1461,11 @@ PERKS: list[Perk] = [
             "are revealed to you. Haste increases Survivor movement "
             "speed."
         ),
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"exit-gates-powered"},
+        effects={"aura-reveal-survivor", "haste", "heal-speed"},
+        interactions={"hook", "survivor"},
+        coverage_tags={"altruism", "endgame"},
     ),
     Perk(
         name="Object of Obsession",
@@ -1257,7 +1480,8 @@ PERKS: list[Perk] = [
             "Obsession. The Killer can only be obsessed with one "
             "Survivor at a time."
         ),
-        # TODO: add tags
+        effects={"action-speed", "aura-reveal-killer", "increased-obsession-chance"},
+        coverage_tags={"chase", "information"},
     ),
     Perk(
         name="Off the Record",
@@ -1275,7 +1499,8 @@ PERKS: list[Perk] = [
             "Survivor in the dying state unless it is mended before the "
             "timer runs out."
         ),
-        preconditions={"recently-unhooked"},
+        activation="triggered",
+        preconditions={"not-conspicuous", "recently-unhooked"},
         effects={"aura-block", "endurance", "grunt-suppress"},
         coverage_tags={"anti-tunnel", "stealth"},
     ),
@@ -1290,7 +1515,10 @@ PERKS: list[Perk] = [
             "Checks are X% more likely to appear. If you complete the "
             "performance, the effect ends after Xs. Cooldown: Xs."
         ),
-        # TODO: add tags
+        activation="active",
+        effects={"skill-check-bonus"},
+        interactions={"survivor"},
+        coverage_tags={"altruism"},
     ),
     Perk(
         name="Open-Handed",
@@ -1311,6 +1539,7 @@ PERKS: list[Perk] = [
             "Whenever you take damage: You retain your speed boost for "
             "Xs longer. You gain Exhausted for Xs."
         ),
+        activation="triggered",
         preconditions={"injured", "not-exhausted"},
         effects={"exhausted", "haste"},
         coverage_tags={"chase"},
@@ -1323,7 +1552,10 @@ PERKS: list[Perk] = [
             "damage, you repair X% faster. If that Totem was a Hex "
             "Totem, the effect is doubled."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"repair-speed"},
+        interactions={"totem"},
+        coverage_tags={"repair"},
     ),
     Perk(
         name="Parental Guidance",
@@ -1333,7 +1565,9 @@ PERKS: list[Perk] = [
             "of Pain. You leave no Pools of Blood. You leave no Scratch "
             "Marks."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"blood-suppress", "grunt-suppress", "scratch-mark-suppress"},
+        coverage_tags={"chase", "stealth"},
     ),
     Perk(
         name="Pharmacy",
@@ -1361,7 +1595,10 @@ PERKS: list[Perk] = [
             "instantly. When all Generators are completed, you can use "
             "this ability once again."
         ),
-        # TODO: add tags
+        activation="active",
+        preconditions={"injured"},
+        effects={"blood-suppress", "grunt-suppress", "haste", "heal-one-state", "self-recovery"},
+        coverage_tags={"anti-slug", "stealth"},
     ),
     Perk(
         name="Plunderer's Instinct",
@@ -1385,7 +1622,10 @@ PERKS: list[Perk] = [
             "for 8 seconds. When a generator is completed, you leave no "
             "scratch marks for 20/25/30 seconds."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"aura-reveal-killer", "scratch-mark-suppress"},
+        interactions={"generator"},
+        coverage_tags={"information", "stealth"},
     ),
     Perk(
         name="Potential Energy",
@@ -1396,7 +1636,9 @@ PERKS: list[Perk] = [
             "spend all Tokens and gain X% progress for each Token "
             "spent. Whenever you take damage, lose all Tokens."
         ),
-        # TODO: add tags
+        activation="active",
+        interactions={"generator"},
+        coverage_tags={"repair"},
     ),
     Perk(
         name="Power Struggle",
@@ -1407,6 +1649,7 @@ PERKS: list[Perk] = [
             "stun the Killer. While downed, you see the Auras of "
             "Upright Pallets."
         ),
+        activation="triggered",
         preconditions={"being-carried"},
         effects={"killer-stun"},
         interactions={"pallet"},
@@ -1422,7 +1665,7 @@ PERKS: list[Perk] = [
             "Premonition has a cooldown of 60/45/30 seconds each time "
             "it activates."
         ),
-        # TODO: add tags
+        coverage_tags={"information"},
     ),
     Perk(
         name="Prove Thyself",
@@ -1460,7 +1703,10 @@ PERKS: list[Perk] = [
             "Survivors. Other Survivors repair X% faster. Whenever you "
             "take damage, cooldown: Xs."
         ),
-        # TODO: add tags
+        preconditions={"in-chase"},
+        effects={"aura-reveal-survivor", "repair-speed"},
+        interactions={"generator", "survivor"},
+        coverage_tags={"information", "repair"},
     ),
     Perk(
         name="Rapid Response",
@@ -1470,7 +1716,10 @@ PERKS: list[Perk] = [
             "Xs. Whenever you gain Exhausted, you see the Killer's Aura "
             "for Xs."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"aura-reveal-killer", "exhausted"},
+        interactions={"locker"},
+        coverage_tags={"information"},
     ),
     Perk(
         name="Reactive Healing",
@@ -1479,7 +1728,11 @@ PERKS: list[Perk] = [
             "While injured, whenever another Survivor within Xm of you "
             "takes damage, you gain X% missing healing progress."
         ),
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"injured"},
+        effects={"heal-speed"},
+        interactions={"survivor"},
+        coverage_tags={"healing"},
     ),
     Perk(
         name="Reassurance",
@@ -1488,7 +1741,9 @@ PERKS: list[Perk] = [
             "Once per Hook State, while within Xm of a hooked Survivor, "
             "use X to stop the sacrifice progress for Xs."
         ),
-        # TODO: add tags
+        activation="active",
+        interactions={"hook", "survivor"},
+        coverage_tags={"anti-tunnel"},
     ),
     Perk(
         name="Red Herring",
@@ -1504,7 +1759,9 @@ PERKS: list[Perk] = [
             "location. Red Herring can only be triggered once every "
             "25/20/15 seconds."
         ),
-        # TODO: add tags
+        activation="active",
+        interactions={"generator", "locker"},
+        coverage_tags={"stealth"},
     ),
     Perk(
         name="Repressed Alliance ",
@@ -1521,7 +1778,9 @@ PERKS: list[Perk] = [
             "generators will be revealed by a white aura to all "
             "Survivors."
         ),
-        # TODO: add tags
+        activation="active",
+        interactions={"generator"},
+        coverage_tags={"repair"},
     ),
     Perk(
         name="Residual Manifest",
@@ -1531,7 +1790,10 @@ PERKS: list[Perk] = [
             "You can rummage Chests X time. The first time you rummage "
             "a Chest, it will contain an uncommon Flashlight."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"killer-blind"},
+        interactions={"chest", "item"},
+        coverage_tags={"chase"},
     ),
     Perk(
         name="Resilience",
@@ -1550,7 +1812,11 @@ PERKS: list[Perk] = [
         name="Resurgence",
         character="Jill Valentine",
         description="Whenever you are unhooked, you gain X% healing progress.",
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"recently-unhooked"},
+        effects={"heal-speed"},
+        interactions={"hook"},
+        coverage_tags={"anti-tunnel", "healing"},
     ),
     Perk(
         name="Road Life",
@@ -1562,7 +1828,11 @@ PERKS: list[Perk] = [
             "token. When you have X Tokens, spend all Tokens to heal X% "
             "faster until you stop healing."
         ),
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"injured"},
+        effects={"heal-speed"},
+        interactions={"generator"},
+        coverage_tags={"healing", "repair"},
     ),
     Perk(
         name="Rookie Spirit",
@@ -1571,7 +1841,9 @@ PERKS: list[Perk] = [
             "After you hit X basic repair Skill Checks, while a "
             "Generator is regressing, you see its Aura."
         ),
-        # TODO: add tags
+        effects={"aura-reveal-generator"},
+        interactions={"generator"},
+        coverage_tags={"information", "repair"},
     ),
     Perk(
         name="Saboteur",
@@ -1585,7 +1857,10 @@ PERKS: list[Perk] = [
             "seconds. The sabotage action has a 70/65/60 second "
             "cooldown."
         ),
-        # TODO: add tags
+        activation="active",
+        effects={"aura-reveal-hook"},
+        interactions={"hook"},
+        coverage_tags={"altruism"},
     ),
     Perk(
         name="Scavenger",
@@ -1598,7 +1873,10 @@ PERKS: list[Perk] = [
             "rummage Chests X time. The first time you rummage a Chest, "
             "it will contain an uncommon Toolbox."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"item-recharge"},
+        interactions={"chest", "generator", "item"},
+        coverage_tags={"repair"},
     ),
     Perk(
         name="Scene Partner",
@@ -1609,7 +1887,10 @@ PERKS: list[Perk] = [
             "Xs. There is a X% chance you will scream again.If you do, "
             "you see the Killer's Aura for Xs more. Cooldown: Xs."
         ),
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"in-terror-radius"},
+        effects={"aura-reveal-killer"},
+        coverage_tags={"information"},
     ),
     Perk(
         name="Second Wind",
@@ -1628,7 +1909,11 @@ PERKS: list[Perk] = [
             "the Broken status effect. Broken prevents Survivors from "
             "being healed."
         ),
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"healing-survivor"},
+        effects={"broken", "heal-one-state"},
+        interactions={"hook", "survivor"},
+        coverage_tags={"healing"},
     ),
     Perk(
         name="Self-Care",
@@ -1646,7 +1931,10 @@ PERKS: list[Perk] = [
         name="Self-Preservation",
         character="Yun-Jin Lee",
         description="Whenever another Survivor is hooked, you gain Elusive for Xs.",
-        # TODO: add tags
+        activation="triggered",
+        effects={"elusive"},
+        interactions={"hook"},
+        coverage_tags={"stealth"},
     ),
     Perk(
         name="Shoulder the Burden",
@@ -1657,7 +1945,9 @@ PERKS: list[Perk] = [
             "lose 1 Hook State. You gain 1 Hook State. You scream. You "
             "gain Exposed for Xs."
         ),
-        # TODO: add tags
+        activation="active",
+        interactions={"hook", "survivor"},
+        coverage_tags={"altruism"},
     ),
     Perk(
         name="Slippery Meat",
@@ -1668,7 +1958,7 @@ PERKS: list[Perk] = [
             "up to 3 extra escape attempts on the hook. Hook escape "
             "attempts have a 2/3/4% increased chance to succeed."
         ),
-        # TODO: add tags
+        interactions={"hook"},
     ),
     Perk(
         name="Small Game",
@@ -1682,7 +1972,9 @@ PERKS: list[Perk] = [
             "any player, gain a Token. Small Game's detection cone is "
             "reduced by 5 degrees per token."
         ),
-        # TODO: add tags
+        effects={"aura-reveal-totem"},
+        interactions={"totem"},
+        coverage_tags={"information"},
     ),
     Perk(
         name="Smash Hit",
@@ -1691,7 +1983,11 @@ PERKS: list[Perk] = [
             "Whenever you Pallet-stun the Killer: You gain X% Haste for "
             "Xs. You gain Exhausted for Xs."
         ),
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"not-exhausted"},
+        effects={"exhausted", "haste"},
+        interactions={"pallet"},
+        coverage_tags={"chase"},
     ),
     Perk(
         name="Sole Survivor",
@@ -1709,7 +2005,8 @@ PERKS: list[Perk] = [
             "Obsession. The Killer can only be obsessed with one "
             "Survivor at a time."
         ),
-        # TODO: add tags
+        effects={"action-speed", "aura-block"},
+        coverage_tags={"endgame", "repair", "stealth"},
     ),
     Perk(
         name="Solidarity",
@@ -1719,7 +2016,10 @@ PERKS: list[Perk] = [
             "injured, healing a Survivor without using a Med-kit also "
             "heals you at a 50/60/70% conversion rate."
         ),
-        # TODO: add tags
+        preconditions={"injured"},
+        effects={"heal-speed"},
+        interactions={"survivor"},
+        coverage_tags={"healing"},
     ),
     Perk(
         name="Soul Guard",
@@ -1735,7 +2035,9 @@ PERKS: list[Perk] = [
             "a Survivor in the dying state unless it is mended before "
             "the timer runs out."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"endurance", "self-recovery"},
+        coverage_tags={"anti-slug", "chase"},
     ),
     Perk(
         name="Specialist",
@@ -1746,7 +2048,10 @@ PERKS: list[Perk] = [
             "great basic Skill Check, spend all Tokens. For each Token "
             "spent, the Generator gains X% permanent progress."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"repair-speed"},
+        interactions={"chest", "generator"},
+        coverage_tags={"repair"},
     ),
     Perk(
         name="Spine Chill",
@@ -1760,7 +2065,8 @@ PERKS: list[Perk] = [
             "2/4/6%. The effects of Spine Chill linger for 0.5 seconds "
             "after the Killer looks away or is out of range."
         ),
-        # TODO: add tags
+        effects={"action-speed"},
+        coverage_tags={"information", "repair"},
     ),
     Perk(
         name="Sprint Burst",
@@ -1774,6 +2080,7 @@ PERKS: list[Perk] = [
             "Exhausted prevents Survivors from activating exhausting "
             "perks."
         ),
+        activation="triggered",
         preconditions={"not-exhausted"},
         effects={"exhausted", "haste"},
         coverage_tags={"chase"},
@@ -1802,7 +2109,8 @@ PERKS: list[Perk] = [
             "moving: You see the Killer's Aura. You see the Auras of "
             "Chests. You see the Auras of Generators."
         ),
-        # TODO: add tags
+        effects={"aura-reveal-chest", "aura-reveal-generator", "aura-reveal-killer"},
+        coverage_tags={"information"},
     ),
     Perk(
         name="Streetwise",
@@ -1814,7 +2122,10 @@ PERKS: list[Perk] = [
             "retrieved from Chests have +60/70/80% charges. \"You're "
             "doing it wrong! Let me show you how it's done.\" - Nea"
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"aura-reveal-killer"},
+        interactions={"chest", "item"},
+        coverage_tags={"information"},
     ),
     Perk(
         name="Strength in Shadows",
@@ -1824,7 +2135,8 @@ PERKS: list[Perk] = [
             "Whenever you finish healing, you see the Killer's Aura for "
             "Xs."
         ),
-        # TODO: add tags
+        effects={"aura-reveal-killer", "heal-self"},
+        coverage_tags={"healing", "information"},
     ),
     Perk(
         name="Teamwork: Collective Stealth",
@@ -1834,7 +2146,11 @@ PERKS: list[Perk] = [
             "within Xm of each other, you both leave no Scratch Marks. "
             "When either of you leaves the range, this ends after Xs."
         ),
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"healing-survivor"},
+        effects={"scratch-mark-suppress"},
+        interactions={"survivor"},
+        coverage_tags={"stealth"},
     ),
     Perk(
         name="Teamwork: Full Circuit",
@@ -1845,7 +2161,9 @@ PERKS: list[Perk] = [
             "repairing with at least 1 other Survivor, you repair X% "
             "faster."
         ),
-        # TODO: add tags
+        effects={"repair-speed", "skill-check-bonus"},
+        interactions={"generator", "survivor"},
+        coverage_tags={"repair"},
     ),
     Perk(
         name="Teamwork: Power of Two",
@@ -1855,7 +2173,11 @@ PERKS: list[Perk] = [
             "stay within Xm of each other, you both gain X% Haste. When "
             "either of you leaves the range, this ends after Xs."
         ),
-        # TODO: add tags
+        activation="triggered",
+        preconditions={"healing-survivor"},
+        effects={"haste"},
+        interactions={"survivor"},
+        coverage_tags={"chase"},
     ),
     Perk(
         name="Teamwork: Soft-Spoken",
@@ -1866,7 +2188,9 @@ PERKS: list[Perk] = [
             "repairing with at least 1 other Survivor, you repair X% "
             "faster."
         ),
-        # TODO: add tags
+        effects={"noise-suppress", "repair-speed"},
+        interactions={"generator", "survivor"},
+        coverage_tags={"repair", "stealth"},
     ),
     Perk(
         name="Teamwork: Throw Down",
@@ -1876,7 +2200,10 @@ PERKS: list[Perk] = [
             "other injured Survivors within Xm: Gain Endurance. See the "
             "Killer's Aura."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"aura-reveal-killer", "endurance"},
+        interactions={"pallet", "survivor"},
+        coverage_tags={"altruism", "chase"},
     ),
     Perk(
         name="Teamwork: Toughen Up",
@@ -1887,7 +2214,10 @@ PERKS: list[Perk] = [
             "Pain. You leave no Pools of Blood. You leave no Scratch "
             "Marks."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"blood-suppress", "grunt-suppress", "scratch-mark-suppress"},
+        interactions={"survivor"},
+        coverage_tags={"stealth"},
     ),
     Perk(
         name="Technician",
@@ -1900,7 +2230,9 @@ PERKS: list[Perk] = [
             "generator explosion will be prevented. The generator loses "
             "progress as usual. An additional 5/4/3% progress is lost."
         ),
-        # TODO: add tags
+        effects={"noise-suppress"},
+        interactions={"generator"},
+        coverage_tags={"repair", "stealth"},
     ),
     Perk(
         name="Tenacity",
@@ -1938,7 +2270,10 @@ PERKS: list[Perk] = [
             "Pallet, you see the Killer's Aura for Xs. When the Killer "
             "stops chasing you, this ends after Xs."
         ),
-        # TODO: add tags
+        preconditions={"in-chase"},
+        effects={"aura-reveal-generator", "aura-reveal-killer"},
+        interactions={"generator", "pallet"},
+        coverage_tags={"chase", "information"},
     ),
     Perk(
         name="Unbreakable",
@@ -1964,7 +2299,7 @@ PERKS: list[Perk] = [
             "the ability to attempt to unhook yourself for all "
             "Survivors."
         ),
-        # TODO: add tags
+        interactions={"survivor"},
     ),
     Perk(
         name="Urban Evasion",
@@ -1989,7 +2324,9 @@ PERKS: list[Perk] = [
             "effect at a time. Once out of range, this effect persists "
             "for 15 seconds."
         ),
-        # TODO: add tags
+        effects={"exhaustion-recovery"},
+        interactions={"survivor"},
+        coverage_tags={"chase"},
     ),
     Perk(
         name="Visionary",
@@ -1999,7 +2336,9 @@ PERKS: list[Perk] = [
             "generator’s auras within 32 meters. Anytime a generator is "
             "completed, Visionary is disabled for 20/18/16 seconds."
         ),
-        # TODO: add tags
+        effects={"aura-reveal-generator"},
+        interactions={"generator"},
+        coverage_tags={"information"},
     ),
     Perk(
         name="Wake Up!",
@@ -2011,6 +2350,7 @@ PERKS: list[Perk] = [
             "Survivors. While this perk is active, open the exit gates "
             "8/10/12.5% faster for each Survivor still alive."
         ),
+        activation="triggered",
         preconditions={"exit-gates-powered"},
         effects={"aura-reveal-exit-gate", "gate-speed"},
         interactions={"exit-gate"},
@@ -2024,7 +2364,9 @@ PERKS: list[Perk] = [
             "Cooldown: Xs. When you have X Tokens, spend them all. "
             "Then, all Survivors see the Killer's Aura for Xs."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"aura-reveal-killer"},
+        coverage_tags={"information"},
     ),
     Perk(
         name="We'll Make It",
@@ -2052,7 +2394,10 @@ PERKS: list[Perk] = [
             "Wound instead. Deep Wound will put a Survivor in the dying "
             "state unless it is mended before the timer runs out."
         ),
-        # TODO: add tags
+        activation="triggered",
+        effects={"endurance", "heal-speed"},
+        interactions={"survivor"},
+        coverage_tags={"altruism", "healing"},
     ),
     Perk(
         name="Wicked",
@@ -2061,7 +2406,9 @@ PERKS: list[Perk] = [
             "While in the Basement, you can unhook yourself. Whenever "
             "you are unhooked, you see the Killer's Aura for Xs."
         ),
-        # TODO: add tags
+        effects={"aura-reveal-killer", "self-recovery"},
+        interactions={"hook"},
+        coverage_tags={"anti-tunnel", "information"},
     ),
     Perk(
         name="Windows of Opportunity",
@@ -2085,7 +2432,10 @@ PERKS: list[Perk] = [
             "Aura for that time. While the Killer is within Xm of that "
             "Generator, all Survivors see the Killer's Aura."
         ),
-        # TODO: add tags
+        activation="active",
+        effects={"aura-reveal-generator", "aura-reveal-killer"},
+        interactions={"generator"},
+        coverage_tags={"chase", "information"},
     ),
 ]
 

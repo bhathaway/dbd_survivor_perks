@@ -48,6 +48,13 @@ COMPOUND_EFFECTS: dict[str, set[str]] = {
         "aura-block",
     },
     "endurance": {"survive-one-hit", "deep-wound"},
+    "action-speed": {
+        "repair-speed",
+        "heal-speed",
+        "vault-speed",
+        "cleanse-speed",
+        "unlock-speed",
+    },
 }
 
 # Perk pairs with mechanical synergy that structural tags don't capture.
@@ -98,8 +105,9 @@ def analyze(perks: list[Perk]) -> AnalysisResult:
     )
 
     # --- shared effects (stacking synergy) ---
+    # Expand compound effects so e.g. action-speed and heal-speed connect.
     synergies += _find_shared_tag_groups(
-        perks, lambda p: p.effects, "effect"
+        perks, lambda p: _expand_effects(p.effects), "effect"
     )
 
     # --- shared interactions (mechanical synergy) ---
