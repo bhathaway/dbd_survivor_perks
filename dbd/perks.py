@@ -14,7 +14,6 @@ PERKS: list[Perk] = [
         preconditions={"heal-other"},
         effects={"elusive", "reduced-obsession-chance"},
         interactions={"survivor"},
-        coverage_tags={"healing", "stealth"},
     ),
     Perk(
         name="Ace in the Hole",
@@ -47,7 +46,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         preconditions={"endgame"},
         effects={"exhausted", "haste", "heal-one-state"},
-        coverage_tags={"chase", "endgame", "healing"},
     ),
     Perk(
         name="Aftercare",
@@ -65,7 +63,6 @@ PERKS: list[Perk] = [
         preconditions={"heal-other", "unhook-other"},
         effects={"aura-show-survivor", "aura-read-survivor"},
         interactions={"hook", "survivor"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="Alert",
@@ -77,7 +74,6 @@ PERKS: list[Perk] = [
         ),
         activation="triggered",
         effects={"aura-read-killer"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="Any Means Necessary",
@@ -92,7 +88,6 @@ PERKS: list[Perk] = [
         activation="active",
         effects={"aura-read-pallet"},
         interactions={"pallet"},
-        coverage_tags={"chase", "information"},
     ),
     Perk(
         name="Apocalyptic Ingenuity",
@@ -104,7 +99,6 @@ PERKS: list[Perk] = [
         ),
         activation="active",
         interactions={"chest", "pallet"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Appraisal",
@@ -133,7 +127,6 @@ PERKS: list[Perk] = [
         preconditions={"heal-other"},
         effects={"heal-speed"},
         interactions={"survivor"},
-        coverage_tags={"healing"},
     ),
     Perk(
         name="Babysitter",
@@ -149,7 +142,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         effects={"aura-read-killer", "blood-suppress", "haste", "scratch-mark-suppress"},
         interactions={"hook", "survivor"},
-        coverage_tags={"altruism", "anti-tunnel"},
     ),
     Perk(
         name="Background Player",
@@ -162,7 +154,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         preconditions={"not-exhausted", "carry-other"},
         effects={"exhausted", "haste"},
-        coverage_tags={"altruism", "chase"},
     ),
     Perk(
         name="Bada Bada Boom",
@@ -177,7 +168,6 @@ PERKS: list[Perk] = [
         preconditions={"repair-progress"},
         effects={"killer-hindered"},
         interactions={"generator", "window"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Balanced Landing",
@@ -195,7 +185,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         preconditions={"not-exhausted"},
         effects={"exhausted", "haste"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Bardic Inspiration",
@@ -213,7 +202,6 @@ PERKS: list[Perk] = [
         preconditions={"survivor-proximity"},
         effects={"skill-check-bonus"},
         interactions={"survivor"},
-        coverage_tags={"altruism"},
     ),
     Perk(
         name="Better Than New",
@@ -227,7 +215,6 @@ PERKS: list[Perk] = [
         preconditions={"heal-other"},
         effects={"action-speed", "heal-speed"},
         interactions={"survivor"},
-        coverage_tags={"altruism", "healing"},
     ),
     Perk(
         name="Better Together",
@@ -242,7 +229,6 @@ PERKS: list[Perk] = [
         ),
         effects={"aura-read-generator", "aura-read-survivor"},
         interactions={"generator"},
-        coverage_tags={"information", "repair"},
     ),
     Perk(
         name="Bite the Bullet",
@@ -255,7 +241,6 @@ PERKS: list[Perk] = [
         preconditions={"heal-other"},
         effects={"grunt-suppress", "noise-suppress"},
         interactions={"survivor"},
-        coverage_tags={"healing", "stealth"},
     ),
     Perk(
         name="Blast Mine",
@@ -272,7 +257,6 @@ PERKS: list[Perk] = [
         preconditions={"repair-progress"},
         effects={"killer-blind", "killer-stun"},
         interactions={"generator"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Blood Pact",
@@ -294,7 +278,6 @@ PERKS: list[Perk] = [
         preconditions={"survivor-proximity", "injured"},
         effects={"reduced-obsession-chance", "aura-show-survivor", "aura-read-survivor", "haste"},
         interactions={"survivor"},
-        coverage_tags={"chase", "information"},
     ),
     Perk(
         name="Blood Rush",
@@ -308,7 +291,6 @@ PERKS: list[Perk] = [
         activation="active",
         preconditions={"exhausted", "not-all-gens-complete", "not-conspicuous", "unhook-self"},
         effects={"exhaustion-recovery"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Boil Over",
@@ -324,7 +306,6 @@ PERKS: list[Perk] = [
         preconditions={"carry-self"},
         effects={"wiggle-progress"},
         interactions={"hook"},
-        coverage_tags={"anti-slug"},
     ),
     Perk(
         name="Bond",
@@ -335,7 +316,6 @@ PERKS: list[Perk] = [
             "meter range."
         ),
         effects={"aura-read-survivor"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="Boon: Circle of Healing",
@@ -350,7 +330,6 @@ PERKS: list[Perk] = [
         activation="active",
         effects={"aura-read-survivor", "heal-speed"},
         interactions={"totem"},
-        coverage_tags={"healing", "information"},
     ),
     Perk(
         name="Boon: Dark Theory",
@@ -364,7 +343,6 @@ PERKS: list[Perk] = [
         activation="active",
         effects={"haste"},
         interactions={"totem"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Boon: Exponential",
@@ -376,9 +354,8 @@ PERKS: list[Perk] = [
             "fully recover."
         ),
         activation="active",
-        effects={"recovery-speed", "self-recovery"},
+        effects={"recovery-speed", "self-recover-dying"},
         interactions={"totem"},
-        coverage_tags={"anti-slug"},
     ),
     Perk(
         name="Boon: Illumination",
@@ -393,7 +370,6 @@ PERKS: list[Perk] = [
         activation="active",
         effects={"aura-read-chest", "aura-read-generator", "cleanse-speed"},
         interactions={"totem"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="Boon: Shadow Step",
@@ -408,7 +384,6 @@ PERKS: list[Perk] = [
         activation="active",
         effects={"aura-block", "scratch-mark-suppress"},
         interactions={"totem"},
-        coverage_tags={"stealth"},
     ),
     Perk(
         name="Borrowed Time",
@@ -426,7 +401,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         effects={"endurance-other", "haste"},
         interactions={"hook", "survivor"},
-        coverage_tags={"altruism", "anti-tunnel"},
     ),
     Perk(
         name="Botany Knowledge",
@@ -437,7 +411,6 @@ PERKS: list[Perk] = [
             "increased by 30/40/50%."
         ),
         effects={"heal-speed"},
-        coverage_tags={"healing"},
     ),
     Perk(
         name="Breakdown",
@@ -452,7 +425,6 @@ PERKS: list[Perk] = [
         preconditions={"unhook-self"},
         effects={"aura-read-killer"},
         interactions={"hook"},
-        coverage_tags={"anti-tunnel", "information"},
     ),
     Perk(
         name="Breakout",
@@ -468,7 +440,6 @@ PERKS: list[Perk] = [
         preconditions={"carry-other"},
         effects={"haste", "wiggle-progress"},
         interactions={"survivor"},
-        coverage_tags={"altruism", "anti-slug"},
     ),
     Perk(
         name="Buckle Up",
@@ -485,7 +456,6 @@ PERKS: list[Perk] = [
         preconditions={"heal-other"},
         effects={"aura-read-killer", "haste", "scratch-mark-suppress"},
         interactions={"survivor"},
-        coverage_tags={"altruism", "anti-slug"},
     ),
     Perk(
         name="Built to Last",
@@ -513,7 +483,6 @@ PERKS: list[Perk] = [
         ),
         effects={"noise-suppress", "scream-suppress"},
         interactions={"chest", "totem"},
-        coverage_tags={"stealth"},
     ),
     Perk(
         name="Camaraderie",
@@ -528,7 +497,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         preconditions={"hook-self"},
         interactions={"hook", "survivor"},
-        coverage_tags={"anti-tunnel"},
     ),
     Perk(
         name="Champion of Light",
@@ -541,7 +509,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         effects={"haste", "killer-hindered"},
         interactions={"item"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Change of Plan",
@@ -570,7 +537,6 @@ PERKS: list[Perk] = [
         preconditions={"repair-progress"},
         effects={"killer-hindered"},
         interactions={"generator", "pallet"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Clairvoyance",
@@ -586,7 +552,6 @@ PERKS: list[Perk] = [
         preconditions={"totem-cleanse"},
         effects={"aura-read-chest", "aura-read-exit-gate", "aura-read-generator", "aura-read-hook"},
         interactions={"totem"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="Clean Break",
@@ -600,7 +565,6 @@ PERKS: list[Perk] = [
         preconditions={"heal-other"},
         effects={"broken", "heal-one-state"},
         interactions={"survivor"},
-        coverage_tags={"healing"},
     ),
     Perk(
         name="Come and Get Me!",
@@ -614,7 +578,6 @@ PERKS: list[Perk] = [
         activation="active",
         effects={"blood-suppress", "scratch-mark-suppress"},
         interactions={"hook", "survivor"},
-        coverage_tags={"altruism", "stealth"},
     ),
     Perk(
         name="Conviction",
@@ -626,9 +589,8 @@ PERKS: list[Perk] = [
         ),
         activation="active",
         preconditions={"heal-other", "dying"},
-        effects={"broken", "self-recovery"},
+        effects={"broken", "self-recover-dying"},
         interactions={"survivor"},
-        coverage_tags={"anti-slug"},
     ),
     Perk(
         name="Corrective Action",
@@ -643,7 +605,6 @@ PERKS: list[Perk] = [
         preconditions={"great-skill-check"},
         effects={"skill-check-bonus"},
         interactions={"generator", "survivor"},
-        coverage_tags={"repair"},
     ),
     Perk(
         name="Counterforce",
@@ -658,7 +619,6 @@ PERKS: list[Perk] = [
         preconditions={"totem-cleanse"},
         effects={"aura-read-totem", "cleanse-speed"},
         interactions={"totem"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="Cut Loose",
@@ -673,7 +633,6 @@ PERKS: list[Perk] = [
         preconditions={"chase"},
         effects={"noise-suppress"},
         interactions={"window"},
-        coverage_tags={"chase", "stealth"},
     ),
     Perk(
         name="Dance With Me",
@@ -685,7 +644,6 @@ PERKS: list[Perk] = [
         ),
         effects={"scratch-mark-suppress"},
         interactions={"locker", "window"},
-        coverage_tags={"chase", "stealth"},
     ),
     Perk(
         name="Dark Sense",
@@ -701,7 +659,6 @@ PERKS: list[Perk] = [
         preconditions={"generator-complete"},
         effects={"aura-read-killer"},
         interactions={"generator"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="Dead Hard",
@@ -722,7 +679,6 @@ PERKS: list[Perk] = [
         activation="active",
         preconditions={"injured", "not-exhausted", "unhook-self"},
         effects={"endurance-self", "exhausted"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Deadline",
@@ -734,7 +690,6 @@ PERKS: list[Perk] = [
         ),
         preconditions={"injured"},
         effects={"skill-check-bonus"},
-        coverage_tags={"repair"},
     ),
     Perk(
         name="Deception",
@@ -747,7 +702,6 @@ PERKS: list[Perk] = [
         activation="active",
         effects={"scratch-mark-suppress"},
         interactions={"locker"},
-        coverage_tags={"chase", "stealth"},
     ),
     Perk(
         name="Decisive Strike",
@@ -768,7 +722,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         preconditions={"not-conspicuous", "carry-self", "unhook-self"},
         effects={"increased-obsession-chance", "killer-stun"},
-        coverage_tags={"anti-tunnel"},
     ),
     Perk(
         name="Deja Vu",
@@ -780,7 +733,6 @@ PERKS: list[Perk] = [
         ),
         effects={"aura-read-generator", "repair-speed"},
         interactions={"generator"},
-        coverage_tags={"information", "repair"},
     ),
     Perk(
         name="Deliverance",
@@ -795,9 +747,8 @@ PERKS: list[Perk] = [
         ),
         activation="triggered",
         preconditions={"unhook-other"},
-        effects={"broken", "self-recovery"},
+        effects={"broken", "self-unhook"},
         interactions={"hook"},
-        coverage_tags={"anti-tunnel"},
     ),
     Perk(
         name="Desperate Measures",
@@ -809,7 +760,6 @@ PERKS: list[Perk] = [
         ),
         effects={"heal-speed"},
 
-        coverage_tags={"healing"},
     ),
     Perk(
         name="Detective's Hunch",
@@ -823,7 +773,6 @@ PERKS: list[Perk] = [
         preconditions={"generator-complete"},
         effects={"aura-read-chest", "aura-read-generator", "aura-read-totem"},
         interactions={"chest", "generator", "totem"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="Distortion",
@@ -838,7 +787,6 @@ PERKS: list[Perk] = [
             "trigger while in the dying state."
         ),
         effects={"aura-block", "scratch-mark-suppress"},
-        coverage_tags={"stealth"},
     ),
     Perk(
         name="Diversion",
@@ -856,7 +804,6 @@ PERKS: list[Perk] = [
         activation="active",
         preconditions={"terror-radius"},
         effects={"killer-distract"},
-        coverage_tags={"stealth"},
     ),
     Perk(
         name="Do No Harm",
@@ -870,7 +817,6 @@ PERKS: list[Perk] = [
         preconditions={"great-skill-check", "heal-other"},
         effects={"heal-speed", "skill-check-bonus"},
         interactions={"survivor"},
-        coverage_tags={"healing"},
     ),
     Perk(
         name="Dramaturgy",
@@ -886,7 +832,6 @@ PERKS: list[Perk] = [
         activation="active",
         preconditions={"healthy", "not-exhausted"},
         effects={"exhausted", "haste"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Duty of Care",
@@ -899,7 +844,6 @@ PERKS: list[Perk] = [
         preconditions={"healthy"},
         effects={"haste"},
         interactions={"survivor"},
-        coverage_tags={"altruism"},
     ),
     Perk(
         name="Empathic Connection",
@@ -910,7 +854,6 @@ PERKS: list[Perk] = [
         ),
         effects={"aura-show-survivor", "heal-speed"},
         interactions={"survivor"},
-        coverage_tags={"healing", "information"},
     ),
     Perk(
         name="Empathy",
@@ -920,7 +863,6 @@ PERKS: list[Perk] = [
             "64/96/128 meter range."
         ),
         effects={"aura-read-survivor"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="Extrasensory Perception",
@@ -932,7 +874,6 @@ PERKS: list[Perk] = [
         ),
         activation="active",
         effects={"aura-read-killer", "aura-read-survivor", "elusive"},
-        coverage_tags={"information", "stealth"},
     ),
     Perk(
         name="Exultation",
@@ -946,7 +887,6 @@ PERKS: list[Perk] = [
         preconditions={"killer-stun"},
         effects={"item-recharge"},
         interactions={"item", "pallet"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Eyes of Belmont",
@@ -960,7 +900,6 @@ PERKS: list[Perk] = [
         preconditions={"generator-complete"},
         effects={"aura-read-killer"},
         interactions={"generator"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="Fast Track",
@@ -975,7 +914,6 @@ PERKS: list[Perk] = [
         preconditions={"great-skill-check"},
         effects={"repair-speed"},
         interactions={"generator", "hook"},
-        coverage_tags={"repair"},
     ),
     Perk(
         name="Finesse",
@@ -987,7 +925,6 @@ PERKS: list[Perk] = [
         preconditions={"healthy"},
         effects={"vault-speed"},
         interactions={"window"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Five Moves Ahead",
@@ -1001,7 +938,6 @@ PERKS: list[Perk] = [
         preconditions={"chase"},
         effects={"aura-read-pallet", "aura-read-window"},
         interactions={"pallet", "window"},
-        coverage_tags={"chase", "information"},
     ),
     Perk(
         name="Fixated",
@@ -1014,7 +950,6 @@ PERKS: list[Perk] = [
             "speed."
         ),
         effects={"haste"},
-        coverage_tags={"stealth"},
     ),
     Perk(
         name="Flashbang",
@@ -1029,7 +964,6 @@ PERKS: list[Perk] = [
         preconditions={"repair-progress"},
         effects={"killer-blind"},
         interactions={"generator", "locker"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Flip-Flop",
@@ -1043,7 +977,6 @@ PERKS: list[Perk] = [
         ),
         preconditions={"dying"},
         effects={"wiggle-progress"},
-        coverage_tags={"anti-slug"},
     ),
     Perk(
         name="Flow State",
@@ -1057,7 +990,6 @@ PERKS: list[Perk] = [
         preconditions={"generator-complete"},
         effects={"action-speed"},
         interactions={"generator"},
-        coverage_tags={"healing", "repair"},
     ),
     Perk(
         name="Fogwise",
@@ -1070,7 +1002,6 @@ PERKS: list[Perk] = [
         preconditions={"great-skill-check"},
         effects={"aura-read-killer"},
         interactions={"generator"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="For the People",
@@ -1091,7 +1022,6 @@ PERKS: list[Perk] = [
         preconditions={"healthy"},
         effects={"broken", "heal-one-state", "increased-obsession-chance"},
         interactions={"survivor"},
-        coverage_tags={"altruism", "healing"},
     ),
     Perk(
         name="Friendly Competition",
@@ -1105,7 +1035,6 @@ PERKS: list[Perk] = [
         preconditions={"survivor-proximity"},
         effects={"repair-speed"},
         interactions={"generator", "survivor"},
-        coverage_tags={"repair"},
     ),
     Perk(
         name="Ghost Notes",
@@ -1116,7 +1045,6 @@ PERKS: list[Perk] = [
         ),
         preconditions={"exhausted"},
         effects={"exhaustion-recovery", "scratch-mark-suppress"},
-        coverage_tags={"chase", "stealth"},
     ),
     Perk(
         name="Hardened",
@@ -1129,7 +1057,6 @@ PERKS: list[Perk] = [
         preconditions={"totem-cleanse"},
         effects={"aura-read-killer", "scream-suppress"},
         interactions={"chest", "totem"},
-        coverage_tags={"information", "stealth"},
     ),
     Perk(
         name="Head On",
@@ -1150,7 +1077,6 @@ PERKS: list[Perk] = [
         preconditions={"not-exhausted"},
         effects={"exhausted", "killer-stun"},
         interactions={"locker"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Hope",
@@ -1164,7 +1090,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         preconditions={"endgame"},
         effects={"haste"},
-        coverage_tags={"chase", "endgame"},
     ),
     Perk(
         name="Hyperfocus",
@@ -1180,7 +1105,6 @@ PERKS: list[Perk] = [
         preconditions={"great-skill-check"},
         effects={"great-skill-check", "skill-check-bonus"},
         interactions={"generator"},
-        coverage_tags={"repair"},
     ),
     Perk(
         name="Inner Focus",
@@ -1193,7 +1117,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         effects={"aura-read-killer"},
 
-        coverage_tags={"information"},
     ),
     Perk(
         name="Inner Strength",
@@ -1212,7 +1135,6 @@ PERKS: list[Perk] = [
         preconditions={"totem-cleanse"},
         effects={"heal-one-state"},
         interactions={"locker", "totem"},
-        coverage_tags={"healing"},
     ),
     Perk(
         name="Invocation: Treacherous Crows",
@@ -1229,7 +1151,6 @@ PERKS: list[Perk] = [
         activation="active",
         interactions={"basement"},
         effects={"aura-read-killer", "broken", "injured"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="Invocation: Weaving Spiders",
@@ -1245,7 +1166,6 @@ PERKS: list[Perk] = [
         activation="active",
         effects={"broken", "injured", "repair-speed"},
         interactions={"basement", "generator"},
-        coverage_tags={"repair"},
     ),
     Perk(
         name="Iron Will",
@@ -1259,7 +1179,6 @@ PERKS: list[Perk] = [
         ),
         preconditions={"injured"},
         effects={"grunt-suppress"},
-        coverage_tags={"chase", "stealth"},
     ),
     Perk(
         name="Kindred",
@@ -1276,7 +1195,6 @@ PERKS: list[Perk] = [
         ),
         effects={"aura-show-survivor", "aura-read-killer", "aura-read-survivor"},
         interactions={"hook"},
-        coverage_tags={"altruism", "information"},
     ),
     Perk(
         name="Last Stand",
@@ -1290,7 +1208,6 @@ PERKS: list[Perk] = [
         preconditions={"terror-radius"},
         effects={"killer-stun"},
         interactions={"window"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Leader",
@@ -1307,7 +1224,6 @@ PERKS: list[Perk] = [
         preconditions={"survivor-proximity"},
         effects={"action-speed"},
         interactions={"survivor"},
-        coverage_tags={"altruism"},
     ),
     Perk(
         name="Left Behind",
@@ -1318,7 +1234,6 @@ PERKS: list[Perk] = [
             "the aura of the Hatch within a 24/28/32 meter range."
         ),
         effects={"aura-read-hatch"},
-        coverage_tags={"endgame", "information"},
     ),
     Perk(
         name="Light-Footed",
@@ -1329,7 +1244,6 @@ PERKS: list[Perk] = [
         ),
         preconditions={"healthy"},
         effects={"noise-suppress"},
-        coverage_tags={"stealth"},
     ),
     Perk(
         name="Lightweight",
@@ -1340,7 +1254,6 @@ PERKS: list[Perk] = [
             "than normal, and their spacing is inconsistent."
         ),
         effects={"scratch-mark-suppress"},
-        coverage_tags={"stealth"},
     ),
     Perk(
         name="Lithe",
@@ -1356,7 +1269,6 @@ PERKS: list[Perk] = [
         preconditions={"not-exhausted"},
         effects={"exhausted", "haste"},
         interactions={"window"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Low Profile",
@@ -1368,7 +1280,6 @@ PERKS: list[Perk] = [
         ),
         activation="triggered",
         effects={"blood-suppress", "grunt-suppress", "scratch-mark-suppress"},
-        coverage_tags={"stealth"},
     ),
     Perk(
         name="Lucky Break",
@@ -1386,7 +1297,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         preconditions={"injured"},
         effects={"blood-suppress", "scratch-mark-suppress"},
-        coverage_tags={"chase", "stealth"},
     ),
     Perk(
         name="Lucky Star",
@@ -1401,7 +1311,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         effects={"aura-read-generator", "aura-read-survivor", "blood-suppress", "grunt-suppress"},
         interactions={"locker"},
-        coverage_tags={"information", "stealth"},
     ),
     Perk(
         name="Made for This",
@@ -1413,7 +1322,6 @@ PERKS: list[Perk] = [
         ),
         preconditions={"injured", "deep-wound", "heal-other"},
         effects={"endurance-self", "haste"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Mettle of Man",
@@ -1433,7 +1341,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         effects={"endurance-self", "increased-obsession-chance"},
         interactions={"survivor"},
-        coverage_tags={"altruism", "chase"},
     ),
     Perk(
         name="Mirrored Illusion",
@@ -1446,7 +1353,6 @@ PERKS: list[Perk] = [
         activation="active",
         preconditions={"repair-progress"},
         interactions={"chest", "exit-gate", "generator", "totem"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Moment of Glory",
@@ -1459,7 +1365,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         effects={"broken", "heal-one-state"},
         interactions={"chest"},
-        coverage_tags={"healing"},
     ),
     Perk(
         name="No Mither",
@@ -1473,8 +1378,7 @@ PERKS: list[Perk] = [
             "and you can completely recover from the dying state. "
             "Broken prevents Survivors from being healed."
         ),
-        effects={"broken", "grunt-suppress", "injured", "self-recovery"},
-        coverage_tags={"anti-slug", "stealth"},
+        effects={"broken", "grunt-suppress", "injured", "self-recover-dying"},
     ),
     Perk(
         name="No One Left Behind",
@@ -1492,7 +1396,6 @@ PERKS: list[Perk] = [
         preconditions={"endgame"},
         effects={"aura-read-survivor", "haste", "heal-speed"},
         interactions={"hook", "survivor"},
-        coverage_tags={"altruism", "endgame"},
     ),
     Perk(
         name="Object of Obsession",
@@ -1508,7 +1411,6 @@ PERKS: list[Perk] = [
             "Survivor at a time."
         ),
         effects={"aura-show-killer", "action-speed", "aura-read-killer", "increased-obsession-chance"},
-        coverage_tags={"chase", "information"},
     ),
     Perk(
         name="Off the Record",
@@ -1529,7 +1431,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         preconditions={"not-conspicuous", "unhook-self"},
         effects={"aura-block", "endurance-self", "grunt-suppress"},
-        coverage_tags={"anti-tunnel", "stealth"},
     ),
     Perk(
         name="One-Two-Three-Four!",
@@ -1546,7 +1447,6 @@ PERKS: list[Perk] = [
         preconditions={"survivor-proximity"},
         effects={"skill-check-bonus"},
         interactions={"survivor"},
-        coverage_tags={"altruism"},
     ),
     Perk(
         name="Open-Handed",
@@ -1558,7 +1458,6 @@ PERKS: list[Perk] = [
             "Open-Handed effect at a time."
         ),
         effects={"aura-range-extend"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="Overcome",
@@ -1570,7 +1469,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         preconditions={"injured", "not-exhausted"},
         effects={"exhausted", "haste"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Overzealous",
@@ -1584,7 +1482,6 @@ PERKS: list[Perk] = [
         preconditions={"totem-cleanse"},
         effects={"repair-speed"},
         interactions={"totem"},
-        coverage_tags={"repair"},
     ),
     Perk(
         name="Parental Guidance",
@@ -1597,7 +1494,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         preconditions={"killer-stun"},
         effects={"blood-suppress", "grunt-suppress", "scratch-mark-suppress"},
-        coverage_tags={"chase", "stealth"},
     ),
     Perk(
         name="Pharmacy",
@@ -1611,7 +1507,6 @@ PERKS: list[Perk] = [
         ),
         effects={"item-addon"},
         interactions={"chest"},
-        coverage_tags={"healing"},
     ),
     Perk(
         name="Plot Twist",
@@ -1627,8 +1522,7 @@ PERKS: list[Perk] = [
         ),
         activation="active",
         preconditions={"injured"},
-        effects={"blood-suppress", "grunt-suppress", "haste", "heal-one-state", "self-recovery"},
-        coverage_tags={"anti-slug", "stealth"},
+        effects={"blood-suppress", "grunt-suppress", "haste", "heal-one-state", "self-recover-dying"},
     ),
     Perk(
         name="Plunderer's Instinct",
@@ -1641,7 +1535,6 @@ PERKS: list[Perk] = [
         ),
         effects={"aura-read-chest", "item-rarity-bonus"},
         interactions={"chest"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="Poised",
@@ -1656,7 +1549,6 @@ PERKS: list[Perk] = [
         preconditions={"generator-complete"},
         effects={"aura-read-killer", "scratch-mark-suppress"},
         interactions={"generator"},
-        coverage_tags={"information", "stealth"},
     ),
     Perk(
         name="Potential Energy",
@@ -1669,7 +1561,6 @@ PERKS: list[Perk] = [
         ),
         activation="active",
         interactions={"generator"},
-        coverage_tags={"repair"},
     ),
     Perk(
         name="Power Struggle",
@@ -1684,7 +1575,6 @@ PERKS: list[Perk] = [
         preconditions={"carry-self"},
         effects={"killer-stun"},
         interactions={"pallet"},
-        coverage_tags={"anti-slug"},
     ),
     Perk(
         name="Premonition",
@@ -1697,7 +1587,6 @@ PERKS: list[Perk] = [
             "it activates."
         ),
         effects={"aura-read-killer"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="Prove Thyself",
@@ -1712,7 +1601,6 @@ PERKS: list[Perk] = [
         preconditions={"survivor-proximity"},
         effects={"repair-speed"},
         interactions={"generator", "survivor"},
-        coverage_tags={"repair"},
     ),
     Perk(
         name="Quick & Quiet",
@@ -1726,7 +1614,6 @@ PERKS: list[Perk] = [
         ),
         effects={"noise-suppress"},
         interactions={"locker", "pallet", "window"},
-        coverage_tags={"chase", "stealth"},
     ),
     Perk(
         name="Quick Gambit",
@@ -1739,7 +1626,6 @@ PERKS: list[Perk] = [
         preconditions={"chase"},
         effects={"aura-read-survivor", "repair-speed"},
         interactions={"generator"},
-        coverage_tags={"information", "repair"},
     ),
     Perk(
         name="Rapid Response",
@@ -1752,7 +1638,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         effects={"aura-read-killer", "exhausted"},
         interactions={"locker"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="Reactive Healing",
@@ -1765,7 +1650,6 @@ PERKS: list[Perk] = [
         preconditions={"survivor-proximity", "injured"},
         effects={"heal-speed"},
         interactions={"survivor"},
-        coverage_tags={"healing"},
     ),
     Perk(
         name="Reassurance",
@@ -1776,7 +1660,6 @@ PERKS: list[Perk] = [
         ),
         activation="active",
         interactions={"hook", "survivor"},
-        coverage_tags={"anti-tunnel"},
     ),
     Perk(
         name="Red Herring",
@@ -1795,7 +1678,6 @@ PERKS: list[Perk] = [
         activation="active",
         effects={"killer-distract"},
         interactions={"generator", "locker"},
-        coverage_tags={"stealth"},
     ),
     Perk(
         name="Repressed Alliance",
@@ -1814,7 +1696,6 @@ PERKS: list[Perk] = [
         ),
         activation="active",
         interactions={"generator"},
-        coverage_tags={"repair"},
     ),
     Perk(
         name="Residual Manifest",
@@ -1827,7 +1708,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         effects={"killer-blind"},
         interactions={"chest", "item"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Resilience",
@@ -1840,7 +1720,6 @@ PERKS: list[Perk] = [
         ),
         preconditions={"injured"},
         effects={"action-speed"},
-        coverage_tags={"chase", "repair"},
     ),
     Perk(
         name="Resurgence",
@@ -1850,7 +1729,6 @@ PERKS: list[Perk] = [
         preconditions={"unhook-self"},
         effects={"heal-speed"},
         interactions={"hook"},
-        coverage_tags={"anti-tunnel", "healing"},
     ),
     Perk(
         name="Road Life",
@@ -1866,7 +1744,6 @@ PERKS: list[Perk] = [
         preconditions={"great-skill-check", "injured"},
         effects={"heal-speed"},
         interactions={"generator"},
-        coverage_tags={"healing", "repair"},
     ),
     Perk(
         name="Rookie Spirit",
@@ -1878,7 +1755,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         effects={"aura-read-generator"},
         interactions={"generator"},
-        coverage_tags={"information", "repair"},
     ),
     Perk(
         name="Saboteur",
@@ -1895,7 +1771,6 @@ PERKS: list[Perk] = [
         activation="active",
         effects={"aura-read-hook"},
         interactions={"hook"},
-        coverage_tags={"altruism"},
     ),
     Perk(
         name="Scavenger",
@@ -1912,7 +1787,6 @@ PERKS: list[Perk] = [
         preconditions={"great-skill-check"},
         effects={"item-recharge"},
         interactions={"chest", "generator", "item"},
-        coverage_tags={"repair"},
     ),
     Perk(
         name="Scene Partner",
@@ -1926,7 +1800,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         preconditions={"terror-radius"},
         effects={"aura-read-killer"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="Second Wind",
@@ -1949,7 +1822,6 @@ PERKS: list[Perk] = [
         preconditions={"heal-other", "unhook-self"},
         effects={"broken", "heal-one-state"},
         interactions={"hook", "survivor"},
-        coverage_tags={"healing"},
     ),
     Perk(
         name="Self-Care",
@@ -1961,7 +1833,6 @@ PERKS: list[Perk] = [
         activation="active",
         preconditions={"injured", "not-broken"},
         effects={"heal-self"},
-        coverage_tags={"healing"},
     ),
     Perk(
         name="Self-Preservation",
@@ -1970,7 +1841,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         effects={"elusive"},
         interactions={"hook"},
-        coverage_tags={"stealth"},
     ),
     Perk(
         name="Shoulder the Burden",
@@ -1983,7 +1853,6 @@ PERKS: list[Perk] = [
         ),
         activation="active",
         interactions={"hook", "survivor"},
-        coverage_tags={"altruism"},
     ),
     Perk(
         name="Slippery Meat",
@@ -2010,7 +1879,6 @@ PERKS: list[Perk] = [
         ),
         effects={"aura-read-totem"},
         interactions={"totem"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="Smash Hit",
@@ -2023,7 +1891,6 @@ PERKS: list[Perk] = [
         preconditions={"killer-stun", "not-exhausted"},
         effects={"exhausted", "haste"},
         interactions={"pallet"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Sole Survivor",
@@ -2042,7 +1909,6 @@ PERKS: list[Perk] = [
             "Survivor at a time."
         ),
         effects={"increased-obsession-chance", "action-speed", "aura-block"},
-        coverage_tags={"endgame", "repair", "stealth"},
     ),
     Perk(
         name="Solidarity",
@@ -2055,7 +1921,6 @@ PERKS: list[Perk] = [
         preconditions={"injured"},
         effects={"heal-speed"},
         interactions={"survivor"},
-        coverage_tags={"healing"},
     ),
     Perk(
         name="Soul Guard",
@@ -2072,8 +1937,7 @@ PERKS: list[Perk] = [
             "the timer runs out."
         ),
         activation="triggered",
-        effects={"endurance-self", "self-recovery"},
-        coverage_tags={"anti-slug", "chase"},
+        effects={"endurance-self", "self-recover-dying"},
     ),
     Perk(
         name="Specialist",
@@ -2088,7 +1952,6 @@ PERKS: list[Perk] = [
         preconditions={"great-skill-check"},
         effects={"repair-speed"},
         interactions={"chest", "generator"},
-        coverage_tags={"repair"},
     ),
     Perk(
         name="Spine Chill",
@@ -2103,7 +1966,6 @@ PERKS: list[Perk] = [
             "after the Killer looks away or is out of range."
         ),
         effects={"aura-read-killer", "action-speed"},
-        coverage_tags={"information", "repair"},
     ),
     Perk(
         name="Sprint Burst",
@@ -2120,7 +1982,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         preconditions={"not-exhausted"},
         effects={"exhausted", "haste"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Stake Out",
@@ -2136,7 +1997,6 @@ PERKS: list[Perk] = [
         ),
         preconditions={"terror-radius"},
         effects={"great-skill-check", "skill-check-bonus"},
-        coverage_tags={"repair"},
     ),
     Perk(
         name="Still Sight",
@@ -2147,7 +2007,6 @@ PERKS: list[Perk] = [
             "Chests. You see the Auras of Generators."
         ),
         effects={"aura-read-chest", "aura-read-generator", "aura-read-killer"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="Streetwise",
@@ -2162,7 +2021,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         effects={"aura-read-killer"},
         interactions={"chest", "item"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="Strength in Shadows",
@@ -2174,7 +2032,6 @@ PERKS: list[Perk] = [
         ),
         interactions={"basement"},
         effects={"aura-read-killer", "heal-self"},
-        coverage_tags={"healing", "information"},
     ),
     Perk(
         name="Teamwork: Collective Stealth",
@@ -2188,7 +2045,6 @@ PERKS: list[Perk] = [
         preconditions={"survivor-proximity", "heal-other"},
         effects={"scratch-mark-suppress"},
         interactions={"survivor"},
-        coverage_tags={"stealth"},
     ),
     Perk(
         name="Teamwork: Full Circuit",
@@ -2202,7 +2058,6 @@ PERKS: list[Perk] = [
         preconditions={"survivor-proximity"},
         effects={"repair-speed", "skill-check-bonus"},
         interactions={"generator", "survivor"},
-        coverage_tags={"repair"},
     ),
     Perk(
         name="Teamwork: Power of Two",
@@ -2216,7 +2071,6 @@ PERKS: list[Perk] = [
         preconditions={"survivor-proximity", "heal-other"},
         effects={"haste"},
         interactions={"survivor"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Teamwork: Soft-Spoken",
@@ -2230,7 +2084,6 @@ PERKS: list[Perk] = [
         preconditions={"survivor-proximity"},
         effects={"noise-suppress", "repair-speed"},
         interactions={"generator", "survivor"},
-        coverage_tags={"repair", "stealth"},
     ),
     Perk(
         name="Teamwork: Throw Down",
@@ -2244,7 +2097,6 @@ PERKS: list[Perk] = [
         preconditions={"killer-stun"},
         effects={"aura-read-killer", "endurance-other"},
         interactions={"pallet", "survivor"},
-        coverage_tags={"altruism", "chase"},
     ),
     Perk(
         name="Teamwork: Toughen Up",
@@ -2259,7 +2111,6 @@ PERKS: list[Perk] = [
         preconditions={"killer-stun"},
         effects={"blood-suppress", "grunt-suppress", "scratch-mark-suppress"},
         interactions={"survivor"},
-        coverage_tags={"stealth"},
     ),
     Perk(
         name="Technician",
@@ -2274,7 +2125,6 @@ PERKS: list[Perk] = [
         ),
         effects={"noise-suppress"},
         interactions={"generator"},
-        coverage_tags={"repair", "stealth"},
     ),
     Perk(
         name="Tenacity",
@@ -2289,7 +2139,6 @@ PERKS: list[Perk] = [
         ),
         preconditions={"dying"},
         effects={"crawl-speed", "recovery-speed"},
-        coverage_tags={"anti-slug"},
     ),
     Perk(
         name="This Is Not Happening",
@@ -2301,7 +2150,6 @@ PERKS: list[Perk] = [
         ),
         preconditions={"injured"},
         effects={"great-skill-check", "skill-check-bonus"},
-        coverage_tags={"repair"},
     ),
     Perk(
         name="Troubleshooter",
@@ -2315,7 +2163,6 @@ PERKS: list[Perk] = [
         preconditions={"chase"},
         effects={"aura-read-generator", "aura-read-killer"},
         interactions={"generator", "pallet"},
-        coverage_tags={"chase", "information"},
     ),
     Perk(
         name="Unbreakable",
@@ -2327,8 +2174,7 @@ PERKS: list[Perk] = [
             "speed by 25/30/35%."
         ),
         preconditions={"dying"},
-        effects={"recovery-speed", "self-recovery"},
-        coverage_tags={"anti-slug"},
+        effects={"recovery-speed", "self-recover-dying"},
     ),
     Perk(
         name="Up the Ante",
@@ -2352,7 +2198,6 @@ PERKS: list[Perk] = [
             "Haste increases Survivor movement speed."
         ),
         effects={"haste"},
-        coverage_tags={"stealth"},
     ),
     Perk(
         name="Vigil",
@@ -2369,7 +2214,6 @@ PERKS: list[Perk] = [
         preconditions={"survivor-proximity"},
         effects={"exhaustion-recovery"},
         interactions={"survivor"},
-        coverage_tags={"chase"},
     ),
     Perk(
         name="Visionary",
@@ -2381,7 +2225,6 @@ PERKS: list[Perk] = [
         ),
         effects={"aura-read-generator"},
         interactions={"generator"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="Wake Up!",
@@ -2397,7 +2240,6 @@ PERKS: list[Perk] = [
         preconditions={"endgame"},
         effects={"aura-show-survivor", "aura-read-exit-gate"},
         interactions={"exit-gate"},
-        coverage_tags={"endgame", "information"},
     ),
     Perk(
         name="We See You",
@@ -2409,7 +2251,6 @@ PERKS: list[Perk] = [
         ),
         activation="triggered",
         effects={"aura-read-killer"},
-        coverage_tags={"information"},
     ),
     Perk(
         name="We'll Make It",
@@ -2422,7 +2263,6 @@ PERKS: list[Perk] = [
         preconditions={"unhook-other"},
         effects={"heal-speed"},
         interactions={"hook", "survivor"},
-        coverage_tags={"altruism", "healing"},
     ),
     Perk(
         name="We're Gonna Live Forever",
@@ -2440,7 +2280,6 @@ PERKS: list[Perk] = [
         activation="triggered",
         effects={"endurance-other", "heal-speed"},
         interactions={"survivor"},
-        coverage_tags={"altruism", "healing"},
     ),
     Perk(
         name="Wicked",
@@ -2449,9 +2288,8 @@ PERKS: list[Perk] = [
             "While in the Basement, you can unhook yourself. Whenever "
             "you are unhooked, you see the Killer's Aura for Xs."
         ),
-        effects={"aura-read-killer", "self-recovery"},
+        effects={"aura-read-killer", "self-unhook"},
         interactions={"basement", "hook"},
-        coverage_tags={"anti-tunnel", "information"},
     ),
     Perk(
         name="Windows of Opportunity",
@@ -2463,7 +2301,6 @@ PERKS: list[Perk] = [
         ),
         effects={"aura-read-pallet", "aura-read-window"},
         interactions={"pallet", "window"},
-        coverage_tags={"chase", "information"},
     ),
     Perk(
         name="Wiretap",
@@ -2479,7 +2316,6 @@ PERKS: list[Perk] = [
         preconditions={"repair-progress"},
         effects={"aura-read-generator", "aura-read-killer"},
         interactions={"generator"},
-        coverage_tags={"chase", "information"},
     ),
 ]
 

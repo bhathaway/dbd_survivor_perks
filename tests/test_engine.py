@@ -101,10 +101,16 @@ def test_no_synergy_when_nothing_shared():
 
 
 def test_coverage_counts_perks_per_category():
-    a = _perk("A", coverage_tags={"chase", "repair"})
-    b = _perk("B", coverage_tags={"chase"})
-    c = _perk("C", coverage_tags={"healing"})
+    # Use effects that derive to known coverage categories
+    a = _perk("A", effects={"haste", "repair-speed"})  # chase + repair
+    b = _perk("B", effects={"haste"})  # chase
+    c = _perk("C", effects={"heal-speed"})  # healing
     d = _perk("D")
+    # Manually set coverage since derive_coverage won't run on synthetic perks
+    a.coverage_tags = {"chase", "repair"}
+    b.coverage_tags = {"chase"}
+    c.coverage_tags = {"healing"}
+    d.coverage_tags = set()
     result = analyze([a, b, c, d])
     assert result.coverage["chase"] == 2
     assert result.coverage["repair"] == 1

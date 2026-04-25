@@ -2,6 +2,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 
 from .models import Perk
+from .coverage import COMPOUND_EFFECTS, _expand_effects
 
 
 @dataclass
@@ -38,26 +39,6 @@ COVERAGE_CATEGORIES = [
     "anti-slug",
 ]
 
-# Status effects that decompose into sub-effects.
-# The engine expands these when checking for overlaps and redundancies.
-COMPOUND_EFFECTS: dict[str, set[str]] = {
-    "elusive": {
-        "scratch-mark-suppress",
-        "blood-suppress",
-        "grunt-suppress",
-        "aura-block",
-    },
-    "endurance-self": {"survive-one-hit", "deep-wound"},
-    "endurance-other": {"survive-one-hit", "deep-wound"},
-    "action-speed": {
-        "repair-speed",
-        "heal-speed",
-        "vault-speed",
-        "cleanse-speed",
-        "unlock-speed",
-    },
-}
-
 # Perk pairs with mechanical synergy that structural tags don't capture.
 EXPLICIT_SYNERGIES: list[tuple[frozenset[str], str]] = [
     (frozenset({"Decisive Strike", "Unbreakable"}), "killer-dilemma"),
@@ -69,14 +50,6 @@ REDUNDANCY_RULES: list[tuple[frozenset[str], str]] = [
     (frozenset({"Self-Care", "Boon: Circle of Healing"}), "both provide self-healing"),
 ]
 
-
-def _expand_effects(effects: set[str]) -> set[str]:
-    """Expand compound effects into their sub-effects."""
-    expanded = set(effects)
-    for compound, subs in COMPOUND_EFFECTS.items():
-        if compound in expanded:
-            expanded |= subs
-    return expanded
 
 
 def _find_shared_tag_groups(
