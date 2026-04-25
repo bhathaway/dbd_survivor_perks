@@ -47,7 +47,8 @@ COMPOUND_EFFECTS: dict[str, set[str]] = {
         "grunt-suppress",
         "aura-block",
     },
-    "endurance": {"survive-one-hit", "deep-wound"},
+    "endurance-self": {"survive-one-hit", "deep-wound"},
+    "endurance-other": {"survive-one-hit", "deep-wound"},
     "action-speed": {
         "repair-speed",
         "heal-speed",

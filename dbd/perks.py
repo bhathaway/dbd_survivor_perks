@@ -210,6 +210,7 @@ PERKS: list[Perk] = [
             "the performance, this effect ends after Xs. Cooldown: Xs."
         ),
         activation="active",
+        preconditions={"survivor-proximity"},
         effects={"skill-check-bonus"},
         interactions={"survivor"},
         coverage_tags={"altruism"},
@@ -290,8 +291,8 @@ PERKS: list[Perk] = [
             "Survivor movement speed."
         ),
         activation="triggered",
-        preconditions={"injured"},
-        effects={"aura-show-survivor", "aura-read-survivor", "haste"},
+        preconditions={"survivor-proximity", "injured"},
+        effects={"reduced-obsession-chance", "aura-show-survivor", "aura-read-survivor", "haste"},
         interactions={"survivor"},
         coverage_tags={"chase", "information"},
     ),
@@ -423,7 +424,7 @@ PERKS: list[Perk] = [
             "Survivor movement speed."
         ),
         activation="triggered",
-        effects={"endurance", "haste"},
+        effects={"endurance-other", "haste"},
         interactions={"hook", "survivor"},
         coverage_tags={"altruism", "anti-tunnel"},
     ),
@@ -720,7 +721,7 @@ PERKS: list[Perk] = [
         ),
         activation="active",
         preconditions={"injured", "not-exhausted", "unhook-self"},
-        effects={"endurance", "exhausted"},
+        effects={"endurance-self", "exhausted"},
         coverage_tags={"chase"},
     ),
     Perk(
@@ -766,7 +767,7 @@ PERKS: list[Perk] = [
         ),
         activation="triggered",
         preconditions={"not-conspicuous", "carry-self", "unhook-self"},
-        effects={"killer-stun"},
+        effects={"increased-obsession-chance", "killer-stun"},
         coverage_tags={"anti-tunnel"},
     ),
     Perk(
@@ -942,6 +943,7 @@ PERKS: list[Perk] = [
             "upgraded, it recharges X% Charges. Cooldown: Xs."
         ),
         activation="triggered",
+        preconditions={"killer-stun"},
         effects={"item-recharge"},
         interactions={"item", "pallet"},
         coverage_tags={"chase"},
@@ -1100,6 +1102,7 @@ PERKS: list[Perk] = [
             "X% faster for Xs."
         ),
         activation="triggered",
+        preconditions={"survivor-proximity"},
         effects={"repair-speed"},
         interactions={"generator", "survivor"},
         coverage_tags={"repair"},
@@ -1224,6 +1227,7 @@ PERKS: list[Perk] = [
             "Invocation can only be completed once per trial."
         ),
         activation="active",
+        interactions={"basement"},
         effects={"aura-read-killer", "broken", "injured"},
         coverage_tags={"information"},
     ),
@@ -1240,7 +1244,7 @@ PERKS: list[Perk] = [
         ),
         activation="active",
         effects={"broken", "injured", "repair-speed"},
-        interactions={"generator"},
+        interactions={"basement", "generator"},
         coverage_tags={"repair"},
     ),
     Perk(
@@ -1300,6 +1304,7 @@ PERKS: list[Perk] = [
             "one Leader effect at a time. Once out of range, this "
             "effect persists for 20 seconds."
         ),
+        preconditions={"survivor-proximity"},
         effects={"action-speed"},
         interactions={"survivor"},
         coverage_tags={"altruism"},
@@ -1407,7 +1412,7 @@ PERKS: list[Perk] = [
             "Wound, you gain X% Haste."
         ),
         preconditions={"injured", "deep-wound", "heal-other"},
-        effects={"endurance", "haste"},
+        effects={"endurance-self", "haste"},
         coverage_tags={"chase"},
     ),
     Perk(
@@ -1426,7 +1431,7 @@ PERKS: list[Perk] = [
             "be obsessed with one Survivor at a time."
         ),
         activation="triggered",
-        effects={"endurance", "increased-obsession-chance"},
+        effects={"endurance-self", "increased-obsession-chance"},
         interactions={"survivor"},
         coverage_tags={"altruism", "chase"},
     ),
@@ -1523,7 +1528,7 @@ PERKS: list[Perk] = [
         ),
         activation="triggered",
         preconditions={"not-conspicuous", "unhook-self"},
-        effects={"aura-block", "endurance", "grunt-suppress"},
+        effects={"aura-block", "endurance-self", "grunt-suppress"},
         coverage_tags={"anti-tunnel", "stealth"},
     ),
     Perk(
@@ -1538,6 +1543,7 @@ PERKS: list[Perk] = [
             "performance, the effect ends after Xs. Cooldown: Xs."
         ),
         activation="active",
+        preconditions={"survivor-proximity"},
         effects={"skill-check-bonus"},
         interactions={"survivor"},
         coverage_tags={"altruism"},
@@ -1589,6 +1595,7 @@ PERKS: list[Perk] = [
             "Marks."
         ),
         activation="triggered",
+        preconditions={"killer-stun"},
         effects={"blood-suppress", "grunt-suppress", "scratch-mark-suppress"},
         coverage_tags={"chase", "stealth"},
     ),
@@ -1689,6 +1696,7 @@ PERKS: list[Perk] = [
             "Premonition has a cooldown of 60/45/30 seconds each time "
             "it activates."
         ),
+        effects={"aura-read-killer"},
         coverage_tags={"information"},
     ),
     Perk(
@@ -1701,6 +1709,7 @@ PERKS: list[Perk] = [
             "Survivors can only be affected by one Prove Thyself effect "
             "at a time."
         ),
+        preconditions={"survivor-proximity"},
         effects={"repair-speed"},
         interactions={"generator", "survivor"},
         coverage_tags={"repair"},
@@ -1753,7 +1762,7 @@ PERKS: list[Perk] = [
             "takes damage, you gain X% missing healing progress."
         ),
         activation="triggered",
-        preconditions={"injured"},
+        preconditions={"survivor-proximity", "injured"},
         effects={"heal-speed"},
         interactions={"survivor"},
         coverage_tags={"healing"},
@@ -1789,7 +1798,7 @@ PERKS: list[Perk] = [
         coverage_tags={"stealth"},
     ),
     Perk(
-        name="Repressed Alliance ",
+        name="Repressed Alliance",
         character="Cheryl Mason",
         description=(
             "You’re accustomed to being hunted by malicious forces, and "
@@ -1866,6 +1875,7 @@ PERKS: list[Perk] = [
             "After you hit X basic repair Skill Checks, while a "
             "Generator is regressing, you see its Aura."
         ),
+        activation="triggered",
         effects={"aura-read-generator"},
         interactions={"generator"},
         coverage_tags={"information", "repair"},
@@ -1936,7 +1946,7 @@ PERKS: list[Perk] = [
             "being healed."
         ),
         activation="triggered",
-        preconditions={"heal-other"},
+        preconditions={"heal-other", "unhook-self"},
         effects={"broken", "heal-one-state"},
         interactions={"hook", "survivor"},
         coverage_tags={"healing"},
@@ -2010,7 +2020,7 @@ PERKS: list[Perk] = [
             "Xs. You gain Exhausted for Xs."
         ),
         activation="triggered",
-        preconditions={"not-exhausted"},
+        preconditions={"killer-stun", "not-exhausted"},
         effects={"exhausted", "haste"},
         interactions={"pallet"},
         coverage_tags={"chase"},
@@ -2031,7 +2041,7 @@ PERKS: list[Perk] = [
             "Obsession. The Killer can only be obsessed with one "
             "Survivor at a time."
         ),
-        effects={"action-speed", "aura-block"},
+        effects={"increased-obsession-chance", "action-speed", "aura-block"},
         coverage_tags={"endgame", "repair", "stealth"},
     ),
     Perk(
@@ -2062,7 +2072,7 @@ PERKS: list[Perk] = [
             "the timer runs out."
         ),
         activation="triggered",
-        effects={"endurance", "self-recovery"},
+        effects={"endurance-self", "self-recovery"},
         coverage_tags={"anti-slug", "chase"},
     ),
     Perk(
@@ -2092,7 +2102,7 @@ PERKS: list[Perk] = [
             "2/4/6%. The effects of Spine Chill linger for 0.5 seconds "
             "after the Killer looks away or is out of range."
         ),
-        effects={"action-speed"},
+        effects={"aura-read-killer", "action-speed"},
         coverage_tags={"information", "repair"},
     ),
     Perk(
@@ -2120,7 +2130,7 @@ PERKS: list[Perk] = [
             "For each 15 seconds you are standing within the Killer "
             "Terror Radius and not in a chase, you gain a token up to a "
             "maximum of 2/3/4 tokens. When Stake Out has at least 1 "
-            "token , good Skill Checks are considered great Skill "
+            "token, good Skill Checks are considered great Skill "
             "Checks, consume 1 token , and grant an additional 1% bonus "
             "to generator repair progress."
         ),
@@ -2162,6 +2172,7 @@ PERKS: list[Perk] = [
             "Whenever you finish healing, you see the Killer's Aura for "
             "Xs."
         ),
+        interactions={"basement"},
         effects={"aura-read-killer", "heal-self"},
         coverage_tags={"healing", "information"},
     ),
@@ -2174,7 +2185,7 @@ PERKS: list[Perk] = [
             "When either of you leaves the range, this ends after Xs."
         ),
         activation="triggered",
-        preconditions={"heal-other"},
+        preconditions={"survivor-proximity", "heal-other"},
         effects={"scratch-mark-suppress"},
         interactions={"survivor"},
         coverage_tags={"stealth"},
@@ -2188,6 +2199,7 @@ PERKS: list[Perk] = [
             "repairing with at least 1 other Survivor, you repair X% "
             "faster."
         ),
+        preconditions={"survivor-proximity"},
         effects={"repair-speed", "skill-check-bonus"},
         interactions={"generator", "survivor"},
         coverage_tags={"repair"},
@@ -2201,7 +2213,7 @@ PERKS: list[Perk] = [
             "either of you leaves the range, this ends after Xs."
         ),
         activation="triggered",
-        preconditions={"heal-other"},
+        preconditions={"survivor-proximity", "heal-other"},
         effects={"haste"},
         interactions={"survivor"},
         coverage_tags={"chase"},
@@ -2215,6 +2227,7 @@ PERKS: list[Perk] = [
             "repairing with at least 1 other Survivor, you repair X% "
             "faster."
         ),
+        preconditions={"survivor-proximity"},
         effects={"noise-suppress", "repair-speed"},
         interactions={"generator", "survivor"},
         coverage_tags={"repair", "stealth"},
@@ -2228,7 +2241,8 @@ PERKS: list[Perk] = [
             "Killer's Aura."
         ),
         activation="triggered",
-        effects={"aura-read-killer", "endurance"},
+        preconditions={"killer-stun"},
+        effects={"aura-read-killer", "endurance-other"},
         interactions={"pallet", "survivor"},
         coverage_tags={"altruism", "chase"},
     ),
@@ -2242,6 +2256,7 @@ PERKS: list[Perk] = [
             "Marks."
         ),
         activation="triggered",
+        preconditions={"killer-stun"},
         effects={"blood-suppress", "grunt-suppress", "scratch-mark-suppress"},
         interactions={"survivor"},
         coverage_tags={"stealth"},
@@ -2336,7 +2351,7 @@ PERKS: list[Perk] = [
             "stealth. While crouching, you have 90/95/100% Haste . "
             "Haste increases Survivor movement speed."
         ),
-        effects={"movement-speed"},
+        effects={"haste"},
         coverage_tags={"stealth"},
     ),
     Perk(
@@ -2351,6 +2366,7 @@ PERKS: list[Perk] = [
             "effect at a time. Once out of range, this effect persists "
             "for 15 seconds."
         ),
+        preconditions={"survivor-proximity"},
         effects={"exhaustion-recovery"},
         interactions={"survivor"},
         coverage_tags={"chase"},
@@ -2379,7 +2395,7 @@ PERKS: list[Perk] = [
         ),
         activation="triggered",
         preconditions={"endgame"},
-        effects={"aura-show-survivor", "aura-read-exit-gate", "gate-speed"},
+        effects={"aura-show-survivor", "aura-read-exit-gate"},
         interactions={"exit-gate"},
         coverage_tags={"endgame", "information"},
     ),
@@ -2422,7 +2438,7 @@ PERKS: list[Perk] = [
             "state unless it is mended before the timer runs out."
         ),
         activation="triggered",
-        effects={"endurance", "heal-speed"},
+        effects={"endurance-other", "heal-speed"},
         interactions={"survivor"},
         coverage_tags={"altruism", "healing"},
     ),
@@ -2434,7 +2450,7 @@ PERKS: list[Perk] = [
             "you are unhooked, you see the Killer's Aura for Xs."
         ),
         effects={"aura-read-killer", "self-recovery"},
-        interactions={"hook"},
+        interactions={"basement", "hook"},
         coverage_tags={"anti-tunnel", "information"},
     ),
     Perk(
