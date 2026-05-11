@@ -1,6 +1,6 @@
 from pydantic import BaseModel, ConfigDict
 
-from .enums import Activation, Coverage, Effect, Interaction, Precondition
+from .enums import Activation, Category, Effect, Interaction, Precondition
 
 
 class Perk(BaseModel):
@@ -13,13 +13,13 @@ class Perk(BaseModel):
     preconditions: set[Precondition] = set()
     effects: set[Effect] = set()
     interactions: set[Interaction] = set()
-    coverage_tags: set[Coverage] = set()
+    categories: set[Category] = set()
 
 
 def load_perks() -> dict[str, Perk]:
     from .perks import PERKS
-    from .coverage import derive_coverage
+    from .categories import derive_categories
 
     for p in PERKS:
-        p.coverage_tags = derive_coverage(p)
+        p.categories = derive_categories(p)
     return {p.name.lower(): p for p in PERKS}

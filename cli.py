@@ -8,7 +8,7 @@ from dbd.display import format_analysis
 
 
 def _all_tags(perk):
-    return perk.preconditions | perk.effects | perk.interactions | perk.coverage_tags
+    return perk.preconditions | perk.effects | perk.interactions | perk.categories
 
 
 def cmd_analyze(args, perk_db):
@@ -68,7 +68,7 @@ def main():
 
     p_list = sub.add_parser("list", help="List available perks")
     p_list.add_argument(
-        "--tag", help="Filter by tag (precondition, effect, interaction, or coverage)"
+        "--tag", help="Filter by tag (precondition, effect, interaction, or category)"
     )
 
     args = parser.parse_args()

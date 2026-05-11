@@ -2,8 +2,8 @@ from collections import Counter
 from dataclasses import dataclass, field
 
 from .models import Perk
-from .enums import Coverage, Effect, Precondition
-from .coverage import COMPOUND_EFFECTS, expand_effects
+from .enums import Category, Effect, Precondition
+from .categories import COMPOUND_EFFECTS, expand_effects
 
 
 @dataclass
@@ -24,11 +24,11 @@ class AnalysisResult:
     perks: list[Perk]
     build_tags: list[str]
     synergies: list[SynergyGroup]
-    coverage: dict[Coverage, int]
+    categories: dict[Category, int]
     conflicts: list[Conflict]
 
 
-COVERAGE_CATEGORIES = list(Coverage)
+CATEGORIES = list(Category)
 
 # Perk pairs with mechanical synergy that structural tags don't capture.
 EXPLICIT_SYNERGIES: list[tuple[frozenset[str], str]] = [
@@ -88,10 +88,10 @@ def analyze(perks: list[Perk]) -> AnalysisResult:
                 SynergyGroup(perks=sorted(pair), tag=label, kind="explicit")
             )
 
-    # --- coverage ---
-    coverage: dict[Coverage, int] = {}
-    for cat in COVERAGE_CATEGORIES:
-        coverage[cat] = sum(1 for p in perks if cat in p.coverage_tags)
+    # --- categories ---
+    categories: dict[Category, int] = {}
+    for cat in CATEGORIES:
+        categories[cat] = sum(1 for p in perks if cat in p.categories)
 
     # --- conflicts ---
     conflicts: list[Conflict] = []
@@ -179,6 +179,6 @@ def analyze(perks: list[Perk]) -> AnalysisResult:
         perks=perks,
         build_tags=build_tags,
         synergies=synergies,
-        coverage=coverage,
+        categories=categories,
         conflicts=conflicts,
     )

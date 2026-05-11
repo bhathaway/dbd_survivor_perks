@@ -47,13 +47,13 @@ def test_valid_effect_accepted():
     assert len(p.effects) == 2
 
 
-def test_derived_coverage_uses_enum_values():
-    """Coverage values returned by derive_coverage are Coverage enum members."""
-    from dbd.coverage import derive_coverage
-    from dbd.enums import Coverage
+def test_derived_categories_uses_enum_values():
+    """Category values returned by derive_categories are Category enum members."""
+    from dbd.categories import derive_categories
+    from dbd.enums import Category
 
     p = Perk(name="Test", character="Test", effects={"haste", "exhausted"})
-    cov = derive_coverage(p)
+    cov = derive_categories(p)
     assert cov  # non-empty
     for val in cov:
-        assert isinstance(val, Coverage), f"Expected Coverage enum, got {type(val)}: {val}"
+        assert isinstance(val, Category), f"Expected Category enum, got {type(val)}: {val}"

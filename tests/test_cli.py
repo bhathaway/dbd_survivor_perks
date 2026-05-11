@@ -38,7 +38,7 @@ def test_analyze_valid_build():
     assert r.returncode == 0
     assert "Build:" in r.stdout
     assert "Synergies:" in r.stdout
-    assert "Coverage:" in r.stdout
+    assert "Categories:" in r.stdout
 
 
 def test_analyze_unknown_perk():

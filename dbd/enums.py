@@ -7,7 +7,7 @@ class Activation(StrEnum):
     ACTIVE = "active"
 
 
-class Coverage(StrEnum):
+class Category(StrEnum):
     CHASE = "chase"
     STEALTH = "stealth"
     REPAIR = "repair"

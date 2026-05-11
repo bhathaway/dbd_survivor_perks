@@ -1,10 +1,10 @@
-from .engine import AnalysisResult, COVERAGE_CATEGORIES
+from .engine import AnalysisResult, CATEGORIES
 
 BAR_WIDTH = 8
 FILLED = "\u2588"
 EMPTY = "\u2591"
 
-COVERAGE_LABELS = {
+CATEGORY_LABELS = {
     0: "none",
     1: "light",
     2: "moderate",
@@ -55,14 +55,14 @@ def format_analysis(result: AnalysisResult) -> str:
 
     lines.append("")
 
-    # coverage
-    lines.append("Coverage:")
-    max_cat_len = max(len(cat) for cat in COVERAGE_CATEGORIES)
-    for cat in COVERAGE_CATEGORIES:
-        count = result.coverage.get(cat, 0)
+    # categories
+    lines.append("Categories:")
+    max_cat_len = max(len(cat) for cat in CATEGORIES)
+    for cat in CATEGORIES:
+        count = result.categories.get(cat, 0)
         filled = min(count * 2, BAR_WIDTH)
         bar = FILLED * filled + EMPTY * (BAR_WIDTH - filled)
-        label = COVERAGE_LABELS.get(count, "full")
+        label = CATEGORY_LABELS.get(count, "full")
         lines.append(f"  {cat:<{max_cat_len}}  {bar}  {label}")
 
     lines.append("")

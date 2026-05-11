@@ -97,25 +97,25 @@ def test_no_synergy_when_nothing_shared():
     assert result.synergies == []
 
 
-# ---- coverage ----
+# ---- categories ----
 
 
-def test_coverage_counts_perks_per_category():
-    # Use effects that derive to known coverage categories
+def test_categories_counts_perks_per_category():
+    # Use effects that derive to known categories
     a = _perk("A", effects={"haste", "repair-speed"})  # chase + repair
     b = _perk("B", effects={"haste"})  # chase
     c = _perk("C", effects={"heal-speed"})  # healing
     d = _perk("D")
-    # Manually set coverage since derive_coverage won't run on synthetic perks
-    a.coverage_tags = {"chase", "repair"}
-    b.coverage_tags = {"chase"}
-    c.coverage_tags = {"healing"}
-    d.coverage_tags = set()
+    # Manually set categories since derive_categories won't run on synthetic perks
+    a.categories = {"chase", "repair"}
+    b.categories = {"chase"}
+    c.categories = {"healing"}
+    d.categories = set()
     result = analyze([a, b, c, d])
-    assert result.coverage["chase"] == 2
-    assert result.coverage["repair"] == 1
-    assert result.coverage["healing"] == 1
-    assert result.coverage["information"] == 0
+    assert result.categories["chase"] == 2
+    assert result.categories["repair"] == 1
+    assert result.categories["healing"] == 1
+    assert result.categories["information"] == 0
 
 
 # ---- conflicts: exhaustion ----
