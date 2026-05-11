@@ -2,7 +2,8 @@ from collections import Counter
 from dataclasses import dataclass, field
 
 from .models import Perk
-from .coverage import COMPOUND_EFFECTS, _expand_effects
+from .enums import Coverage, Effect, Precondition
+from .coverage import COMPOUND_EFFECTS, expand_effects
 
 
 @dataclass
@@ -23,21 +24,11 @@ class AnalysisResult:
     perks: list[Perk]
     build_tags: list[str]
     synergies: list[SynergyGroup]
-    coverage: dict[str, int]
+    coverage: dict[Coverage, int]
     conflicts: list[Conflict]
 
 
-COVERAGE_CATEGORIES = [
-    "chase",
-    "stealth",
-    "repair",
-    "information",
-    "healing",
-    "altruism",
-    "endgame",
-    "anti-tunnel",
-    "anti-slug",
-]
+COVERAGE_CATEGORIES = list(Coverage)
 
 # Perk pairs with mechanical synergy that structural tags don't capture.
 EXPLICIT_SYNERGIES: list[tuple[frozenset[str], str]] = [
@@ -81,7 +72,7 @@ def analyze(perks: list[Perk]) -> AnalysisResult:
     # --- shared effects (stacking synergy) ---
     # Expand compound effects so e.g. action-speed and heal-speed connect.
     synergies += _find_shared_tag_groups(
-        perks, lambda p: _expand_effects(p.effects), "effect"
+        perks, lambda p: expand_effects(p.effects), "effect"
     )
 
     # --- shared interactions (mechanical synergy) ---
@@ -98,7 +89,7 @@ def analyze(perks: list[Perk]) -> AnalysisResult:
             )
 
     # --- coverage ---
-    coverage: dict[str, int] = {}
+    coverage: dict[Coverage, int] = {}
     for cat in COVERAGE_CATEGORIES:
         coverage[cat] = sum(1 for p in perks if cat in p.coverage_tags)
 
@@ -108,7 +99,7 @@ def analyze(perks: list[Perk]) -> AnalysisResult:
     # Exhaustion: perks that require not-exhausted and produce exhausted
     exhaustion_perks = [
         p.name for p in perks
-        if "not-exhausted" in p.preconditions and "exhausted" in p.effects
+        if Precondition.NOT_EXHAUSTED in p.preconditions and Effect.EXHAUSTED in p.effects
     ]
     if len(exhaustion_perks) > 1:
         conflicts.append(
@@ -123,7 +114,7 @@ def analyze(perks: list[Perk]) -> AnalysisResult:
     # Skip pairs already covered by the exhaustion conflict above.
     exhaustion_set = set(exhaustion_perks)
     for producer in perks:
-        expanded = _expand_effects(producer.effects)
+        expanded = expand_effects(producer.effects)
         for consumer in perks:
             if consumer is producer:
                 continue
@@ -131,7 +122,7 @@ def analyze(perks: list[Perk]) -> AnalysisResult:
                 if pre.startswith("not-") and pre[4:] in expanded:
                     # Don't duplicate exhaustion conflicts
                     if (
-                        pre == "not-exhausted"
+                        pre == Precondition.NOT_EXHAUSTED
                         and producer.name in exhaustion_set
                         and consumer.name in exhaustion_set
                     ):
@@ -145,6 +136,26 @@ def analyze(perks: list[Perk]) -> AnalysisResult:
                             perks=[producer.name, consumer.name],
                         )
                     )
+
+    # Diminishing returns: 3+ perks sharing the same stackable effect.
+    # Exclude debuffs/state flags that don't benefit from stacking.
+    DR_EXCLUDE = {
+        Effect.EXHAUSTED, Effect.BROKEN, Effect.INJURED,
+        Effect.INCREASED_OBSESSION_CHANCE, Effect.REDUCED_OBSESSION_CHANCE,
+    }
+    effect_to_perks: dict[str, list[str]] = {}
+    for p in perks:
+        for effect in p.effects:
+            if effect not in DR_EXCLUDE:
+                effect_to_perks.setdefault(effect, []).append(p.name)
+    for effect, members in effect_to_perks.items():
+        if len(members) >= 3:
+            conflicts.append(
+                Conflict(
+                    description=f"Diminishing returns on '{effect}' — 3+ perks share this effect",
+                    perks=members,
+                )
+            )
 
     # Redundancy rules
     for pair, reason in REDUNDANCY_RULES:

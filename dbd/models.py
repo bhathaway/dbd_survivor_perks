@@ -1,16 +1,19 @@
-from dataclasses import dataclass, field
+from pydantic import BaseModel, ConfigDict
+
+from .enums import Activation, Coverage, Effect, Interaction, Precondition
 
 
-@dataclass
-class Perk:
+class Perk(BaseModel):
+    model_config = ConfigDict(frozen=False)
+
     name: str
     character: str
     description: str = ""
-    activation: str = "passive"  # "passive", "triggered", or "active"
-    preconditions: set[str] = field(default_factory=set)
-    effects: set[str] = field(default_factory=set)
-    interactions: set[str] = field(default_factory=set)
-    coverage_tags: set[str] = field(default_factory=set, init=False)
+    activation: Activation = Activation.PASSIVE
+    preconditions: set[Precondition] = set()
+    effects: set[Effect] = set()
+    interactions: set[Interaction] = set()
+    coverage_tags: set[Coverage] = set()
 
 
 def load_perks() -> dict[str, Perk]:

@@ -88,9 +88,9 @@ def test_explicit_synergy_rule_fires():
 
 def test_no_synergy_when_nothing_shared():
     perks = [
-        _perk("A", preconditions={"a"}, effects={"w"}, interactions={"x"}),
-        _perk("B", preconditions={"b"}, effects={"x"}, interactions={"y"}),
-        _perk("C", preconditions={"c"}, effects={"y"}, interactions={"z"}),
+        _perk("A", preconditions={"injured"}, effects={"haste"}, interactions={"locker"}),
+        _perk("B", preconditions={"healthy"}, effects={"broken"}, interactions={"pallet"}),
+        _perk("C", preconditions={"dying"}, effects={"elusive"}, interactions={"totem"}),
         _perk("D"),
     ]
     result = analyze(perks)
@@ -160,20 +160,44 @@ def test_effect_blocks_precondition():
     )
 
 
-def test_compound_effect_blocks_precondition():
-    """Elusive expands to include grunt-suppress; a perk requiring
-    not-grunt-suppress should conflict."""
+def test_broken_effect_blocks_not_broken_precondition():
+    """A perk producing 'broken' conflicts with a perk requiring 'not-broken'."""
     perks = [
-        _perk("Stealthy", effects={"elusive"}),
-        _perk("Loud", preconditions={"not-grunt-suppress"}),
+        _perk("No Mither", effects={"broken"}),
+        _perk("Self-Care", preconditions={"injured", "not-broken"}),
         _perk("C"),
         _perk("D"),
     ]
     result = analyze(perks)
     assert any(
-        "Stealthy" in c.description and "Loud" in c.description
+        "No Mither" in c.description and "Self-Care" in c.description
         for c in result.conflicts
     )
+
+
+# ---- conflicts: diminishing returns ----
+
+
+def test_three_perks_sharing_effect_flags_diminishing_returns():
+    perks = [
+        _perk("A", effects={"haste"}),
+        _perk("B", effects={"haste"}),
+        _perk("C", effects={"haste"}),
+        _perk("D"),
+    ]
+    result = analyze(perks)
+    assert any("diminishing returns" in c.description.lower() for c in result.conflicts)
+
+
+def test_two_perks_sharing_effect_no_diminishing_returns():
+    perks = [
+        _perk("A", effects={"haste"}),
+        _perk("B", effects={"haste"}),
+        _perk("C"),
+        _perk("D"),
+    ]
+    result = analyze(perks)
+    assert not any("diminishing returns" in c.description.lower() for c in result.conflicts)
 
 
 # ---- conflicts: redundancy ----

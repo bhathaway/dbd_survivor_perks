@@ -905,13 +905,13 @@ PERKS: list[Perk] = [
         name="Fast Track",
         character="Yun-Jin Lee",
         description=(
-            "Whenever another Survivor is hooked, you earn X Token(s), "
-            "up to X. While repairing, whenever you hit a great basic "
+            "Whenever you unhook another Survivor, earn 1 Token, up to "
+            "1/2/3. While repairing, whenever you hit a great basic "
             "Skill Check, spend all Tokens. For each Token spent, the "
-            "Generator gains X% permanent progress."
+            "Generator gains 5% permanent progress."
         ),
         activation="triggered",
-        preconditions={"great-skill-check"},
+        preconditions={"great-skill-check", "unhook-other"},
         effects={"repair-speed"},
         interactions={"generator", "hook"},
     ),
@@ -1320,7 +1320,7 @@ PERKS: list[Perk] = [
             "Survivor, you gain Endurance for Xs. While you have Deep "
             "Wound, you gain X% Haste."
         ),
-        preconditions={"injured", "deep-wound", "heal-other"},
+        preconditions={"injured", "endurance-self", "heal-other"},
         effects={"endurance-self", "haste"},
     ),
     Perk(

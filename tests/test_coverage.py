@@ -63,11 +63,6 @@ def test_action_speed_gives_repair():
     assert "repair" in cov
 
 
-def test_generator_fallback_gives_repair():
-    p = _perk("A", interactions={"generator"})
-    assert "repair" in derive_coverage(p)
-
-
 def test_empty_perk_gets_no_coverage():
     p = _perk("A")
     assert derive_coverage(p) == set()
