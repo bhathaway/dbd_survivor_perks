@@ -12,23 +12,15 @@ def _all_tags(perk):
 
 
 def cmd_analyze(args, perk_db):
-    names = args.perks
-    if len(names) != 4:
-        print(f"Error: a build needs exactly 4 perks (got {len(names)})")
+    if len(args.perks) != 4:
+        print(f"Error: a build needs exactly 4 perks (got {len(args.perks)})")
         sys.exit(1)
 
     perks = []
-    for name in names:
+    for name in args.perks:
         key = name.lower()
         if key not in perk_db:
             print(f"Unknown perk: '{name}'")
-            words = name.lower().split()
-            suggestions = [
-                p.name for k, p in perk_db.items()
-                if any(w in k for w in words)
-            ]
-            if suggestions:
-                print(f"  Did you mean: {', '.join(suggestions)}")
             sys.exit(1)
         perks.append(perk_db[key])
 
@@ -47,9 +39,7 @@ def cmd_list(args, perk_db):
             return
 
     for perk in perks:
-        tags = sorted(_all_tags(perk))
-        tag_str = ", ".join(tags) if tags else ""
-        print(f"  {perk.name:<30} [{tag_str}]")
+        print(f"  {perk.name}")
 
 
 def main():

@@ -34,7 +34,7 @@ def test_list_unknown_tag():
 
 
 def test_analyze_valid_build():
-    r = _run("analyze", "Dead Hard", "Resilience", "Iron Will", "This Is Not Happening")
+    r = _run("analyze", "dead hard", "resilience", "iron will", "this is not happening")
     assert r.returncode == 0
     assert "Build:" in r.stdout
     assert "Synergies:" in r.stdout
@@ -42,13 +42,13 @@ def test_analyze_valid_build():
 
 
 def test_analyze_unknown_perk():
-    r = _run("analyze", "Dead Hard", "Fake Perk", "Iron Will", "Resilience")
+    r = _run("analyze", "dead hard", "Fake Perk", "iron will", "resilience")
     assert r.returncode == 1
     assert "Unknown perk" in r.stderr or "Unknown perk" in r.stdout
 
 
 def test_analyze_wrong_perk_count():
-    r = _run("analyze", "Dead Hard", "Iron Will")
+    r = _run("analyze", "dead hard", "iron will")
     assert r.returncode == 1
     assert "exactly 4" in r.stderr or "exactly 4" in r.stdout
 
