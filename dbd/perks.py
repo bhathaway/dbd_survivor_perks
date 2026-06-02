@@ -167,7 +167,7 @@ PERKS: list[Perk] = [
         activation="active",
         preconditions={"repair-progress"},
         effects={"killer-hindered"},
-        interactions={"generator", "window"},
+        interactions={"window"},
     ),
     Perk(
         name="Balanced Landing",
@@ -536,7 +536,7 @@ PERKS: list[Perk] = [
         activation="active",
         preconditions={"repair-progress"},
         effects={"killer-hindered"},
-        interactions={"generator", "pallet"},
+        interactions={"pallet"},
     ),
     Perk(
         name="Clairvoyance",
@@ -658,7 +658,7 @@ PERKS: list[Perk] = [
         activation="triggered",
         preconditions={"generator-complete"},
         effects={"aura-read-killer"},
-        interactions={"generator"},
+
     ),
     Perk(
         name="Dead Hard",
@@ -772,7 +772,7 @@ PERKS: list[Perk] = [
         activation="triggered",
         preconditions={"generator-complete"},
         effects={"aura-read-chest", "aura-read-generator", "aura-read-totem"},
-        interactions={"chest", "generator", "totem"},
+        interactions={"chest", "totem"},
     ),
     Perk(
         name="Distortion",
@@ -899,7 +899,7 @@ PERKS: list[Perk] = [
         activation="triggered",
         preconditions={"generator-complete"},
         effects={"aura-read-killer"},
-        interactions={"generator"},
+
     ),
     Perk(
         name="Fast Track",
@@ -963,7 +963,7 @@ PERKS: list[Perk] = [
         activation="active",
         preconditions={"repair-progress"},
         effects={"killer-blind"},
-        interactions={"generator", "locker"},
+        interactions={"locker"},
     ),
     Perk(
         name="Flip-Flop",
@@ -989,7 +989,7 @@ PERKS: list[Perk] = [
         activation="triggered",
         preconditions={"generator-complete"},
         effects={"action-speed"},
-        interactions={"generator"},
+
     ),
     Perk(
         name="Fogwise",
@@ -1165,7 +1165,7 @@ PERKS: list[Perk] = [
         ),
         activation="active",
         effects={"broken", "injured", "repair-speed"},
-        interactions={"basement", "generator"},
+        interactions={"basement"},
     ),
     Perk(
         name="Iron Will",
@@ -1548,7 +1548,7 @@ PERKS: list[Perk] = [
         activation="triggered",
         preconditions={"generator-complete"},
         effects={"aura-read-killer", "scratch-mark-suppress"},
-        interactions={"generator"},
+
     ),
     Perk(
         name="Potential Energy",
@@ -1625,7 +1625,7 @@ PERKS: list[Perk] = [
         ),
         preconditions={"chase"},
         effects={"aura-read-survivor", "repair-speed"},
-        interactions={"generator"},
+
     ),
     Perk(
         name="Rapid Response",
@@ -2162,7 +2162,7 @@ PERKS: list[Perk] = [
         ),
         preconditions={"chase"},
         effects={"aura-read-generator", "aura-read-killer"},
-        interactions={"generator", "pallet"},
+        interactions={"pallet"},
     ),
     Perk(
         name="Unbreakable",
@@ -2224,7 +2224,7 @@ PERKS: list[Perk] = [
             "completed, Visionary is disabled for 20/18/16 seconds."
         ),
         effects={"aura-read-generator"},
-        interactions={"generator"},
+
     ),
     Perk(
         name="Wake Up!",
